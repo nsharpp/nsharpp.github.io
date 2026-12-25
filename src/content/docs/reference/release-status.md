@@ -16,6 +16,8 @@ This page records claims that the documentation site can make from this checkout
 - The 0.0.7 installer is a planned/release-candidate artifact described in `installer/README.md`; it must not be advertised as downloadable until the matching public release assets are checked.
 - This checkout's Git remote is `https://github.com/Tobias30yt/nsharp.git`, not the requested Pages repository `nsharpp/nsharpp.github.io`.
 
+This site is temporarily published from `Tobias30yt/Tobias30yt.github.io` while the `nsharpp` organization is created. The planned final organization URL is `https://nsharpp.github.io`.
+
 ## Implemented targets and boundaries
 
 The host SDK docs and `RELEASE_STATUS.md` describe Raw BIN/freestanding, Windows console, Windows GUI, and Linux ELF64 workflows. The Windows native NSDK also has verified Raw BIN, freestanding, Windows console, Windows GUI, and Linux ELF64 builds. Linux output was executed under Ubuntu 24.04 on WSL 2 according to release status; WSL is unavailable in the current sandbox test context. Windows MSI packaging and installer lifecycle have isolated test evidence, but the production download URL remains unverified.

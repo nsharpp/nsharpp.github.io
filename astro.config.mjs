@@ -4,14 +4,14 @@ import sitemap from '@astrojs/sitemap';
 import nsharp from './src/grammar/nsharp.tmLanguage.json' with { type: 'json' };
 
 export default defineConfig({
-  site: 'https://nsharpp.github.io',
+  site: 'https://Tobias30yt.github.io',
   integrations: [sitemap(), starlight({
     title: 'N#',
     description: 'The official N# language documentation and learning platform.',
     logo: { src: './src/assets/nsharp-mark.svg', alt: '' },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Tobias30yt/nsharp' }],
     customCss: ['./src/styles/custom.css'],
-    editLink: { baseUrl: 'https://github.com/nsharpp/nsharpp.github.io/edit/main/' },
+    editLink: { baseUrl: 'https://github.com/Tobias30yt/Tobias30yt.github.io/edit/main/' },
     sidebar: [
       { label: 'Overview', items: [{ label: 'Documentation home', link: '/' }, { label: 'Downloads', slug: 'downloads' }, { label: 'Glossary', slug: 'glossary' }, { label: 'Release status', slug: 'reference/release-status' }] },
       { label: 'Learn N#', autogenerate: { directory: 'learn' } },

@@ -1,6 +1,6 @@
 # N# documentation and learning site
 
-This repository contains the standalone Astro + Starlight site for N#. Its intended public URL is <https://nsharpp.github.io>.
+This repository contains the standalone Astro + Starlight site for N#. The temporary public URL is <https://Tobias30yt.github.io>; the planned organization URL is <https://nsharpp.github.io> after the organization repository is available.
 
 ## Local development
 

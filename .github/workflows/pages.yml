@@ -26,6 +26,8 @@ jobs:
           repository: Tobias30yt/nsharp
           path: nsharp-source
           ref: main
+          token: ${{ secrets.NSHARP_SOURCE_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

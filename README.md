@@ -23,4 +23,4 @@ The documentation check compiles and executes tagged N# examples with the reposi
 
 ## GitHub Pages
 
-Pushes to `main` run documentation validation, build the static site, run browser checks, and deploy to GitHub Pages through Actions. In repository settings, Pages must use **GitHub Actions** as the build and deployment source.
+Pushes to `main` run documentation validation, build the static site, run browser checks, and deploy to GitHub Pages through Actions. The compiler source repository is private, so add a fine-grained token as the repository Actions secret `NSHARP_SOURCE_TOKEN`. Give it **Contents: read-only** access to `Tobias30yt/nsharp`. In repository settings, Pages must use **GitHub Actions** as the build and deployment source.

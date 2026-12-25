@@ -1,0 +1,53 @@
+---
+title: Functions and multiple source files
+description: Declare parameters and call a function across project files.
+---
+
+## Objectives
+
+- Read a function parameter list.
+- Follow a qualified function call.
+- Understand how a `.link` project lists source files.
+
+The verified `examples/multifile` project has `main.n`, `math.n`, and `project.link`. `Main.main` calls `Math.add` with two `i32` values. The `Math.add` declaration returns their sum.
+
+```nsharp verify=42 file=main.n
+#link project.link
+
+class Main (
+    fn main[] -> i32 (
+        return Math.add[40, 2]
+    )
+)
+```
+
+```nsharp verify=42 file=math.n
+#link project.link
+
+class Math (
+    fn add[a: i32, b: i32] -> i32 (
+        return a + b
+    )
+)
+```
+
+The sample project's `.link` file includes the source module. N#'s custom scalar ABI supports scalar parameters, including stack-passed scalar arguments beyond the first six. This is an internal N# ABI, not a general Windows or System V external-call ABI.
+
+**Expected result:** the entry returns 42.
+
+## Common mistakes
+
+- Leaving a source file out of the project link configuration.
+- Confusing the `Math` scope with a package or automatically imported library.
+- Assuming the internal N# calling convention is compatible with every platform function.
+
+## Exercise
+
+Which source provides `Math.add` and what result does it return for the shown call?
+
+**Solution:** `math.n` provides it; the shown arguments sum to 42.
+
+## Quick quiz
+
+1. How is a scoped function called? **With its qualified name, such as `Math.add`.**
+2. Are platform ABI calls generally available? **No; platform interoperability is limited and documented per target.**

@@ -1,0 +1,48 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('homepage renders the learning and documentation paths', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('N#');
+  await expect(page.getByRole('link', { name: 'Start learning' })).toHaveAttribute('href', '/learn/01-first-program/');
+  await expect(page.getByRole('link', { name: 'Language reference', exact: true })).toHaveAttribute('href', '/reference/language/');
+});
+
+test('desktop page has no detectable accessibility violations', async ({ page }) => {
+  await page.goto('/learn/01-first-program/');
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('mobile lesson stays within the viewport and keeps controls usable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/learn/01-first-program/');
+  const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+  expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('starlight-menu-button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('link', { name: 'Documentation home' })).toBeVisible();
+});
+
+test('lesson progress, quiz answers, and editor controls work', async ({ page }) => {
+  await page.goto('/learn/01-first-program/');
+  const complete = page.getByRole('button', { name: 'Mark lesson complete' });
+  await complete.click();
+  await expect(page.getByRole('button', { name: 'Completed ✓' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.lesson-progress output')).toContainText('1 lesson completed');
+  const firstQuiz = page.locator('.sl-markdown-content ol li').first();
+  await firstQuiz.getByRole('button', { name: 'Show answer' }).click();
+  await expect(firstQuiz.locator('strong')).toBeVisible();
+  const editor = page.locator('#nsharp-source');
+  await editor.fill('changed');
+  await page.getByRole('button', { name: 'Reset example' }).click();
+  await expect(editor).toHaveValue(/#link main\.link/);
+  await expect(page.getByRole('link', { name: 'Download project' })).toHaveAttribute('download', '');
+});
+
+test('custom not-found page is present', async ({ page }) => {
+  const response = await page.goto('/does-not-exist/');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByText('Page not found. Try the documentation index or use search.')).toBeVisible();
+});

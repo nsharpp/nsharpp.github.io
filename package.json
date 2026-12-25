@@ -1,0 +1,23 @@
+{
+  "name": "nsharp-documentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/fetch-release.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/check-docs.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.34.0",
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.13.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@astrojs/check": "^0.9.4",
+    "@playwright/test": "^1.55.0",
+    "typescript": "^5.9.2"
+  }
+}

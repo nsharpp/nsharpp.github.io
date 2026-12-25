@@ -1,0 +1,17 @@
+---
+const code = `#link main.link
+
+class Main (
+    fn main[] -> i32 (
+        let answer: i32 = 6 * 7
+        return answer
+    )
+)`;
+---
+<section class="nsharp-editor" aria-labelledby="editor-label" data-editor>
+  <h2 id="editor-label">Try editing the source</h2>
+  <p>This browser editor saves no project and does not compile code. Download the example to check and run it with the local SDK.</p>
+  <label for="nsharp-source">N# source</label>
+  <textarea id="nsharp-source" spellcheck="false" autocapitalize="off" autocomplete="off" data-source data-original={code}>{code}</textarea>
+  <div class="editor-actions"><button type="button" data-reset>Reset example</button><button type="button" data-copy>Copy source</button><a href="/examples/hello.zip" download>Download project</a></div>
+</section>

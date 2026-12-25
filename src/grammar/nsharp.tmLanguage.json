@@ -1,0 +1,29 @@
+{
+  "name": "N#",
+  "aliases": ["nsharp", "n#"],
+  "scopeName": "source.nsharp",
+  "fileTypes": ["n"],
+  "patterns": [
+    { "include": "#directives" },
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#types" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": { "patterns": [
+      { "name": "comment.line.double-slash.nsharp", "match": "//.*$" },
+      { "name": "comment.block.nsharp", "begin": "/\\*", "end": "\\*/" }
+    ] },
+    "strings": { "patterns": [{ "name": "string.quoted.double.nsharp", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.nsharp", "match": "\\\\." }] }, { "name": "string.quoted.single.nsharp", "begin": "'", "end": "'", "patterns": [{ "name": "constant.character.escape.nsharp", "match": "\\\\." }] }] },
+    "directives": { "name": "keyword.directive.nsharp", "match": "^\\s*#link\\b.*$" },
+    "numbers": { "name": "constant.numeric.nsharp", "match": "\\b(?:0[xX][0-9A-Fa-f]+|0[bB][01]+|[0-9]+)\\b" },
+    "types": { "name": "storage.type.nsharp", "match": "\\b(?:i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|bool|void|str)\\b" },
+    "keywords": { "name": "keyword.control.nsharp", "match": "\\b(?:class|struct|fn|let|var|const|static|enum|if|else|while|break|continue|return|unsafe|import|true|false|null|sizeof|alignof|as)\\b" },
+    "functions": { "name": "entity.name.function.nsharp", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\[)" },
+    "operators": { "name": "keyword.operator.nsharp", "match": "(?:==|!=|<=|>=|&&|\\|\\||<<|>>|->|[+*/%&|^!~=<>-])" }
+  }
+}

@@ -1,0 +1,46 @@
+---
+title: N# documentation
+description: Learn N# and explore the current language and SDK reference.
+template: splash
+hero:
+  tagline: Native by design. Documented as implemented.
+  actions:
+    - text: Start learning
+      link: /learn/01-first-program/
+      icon: right-arrow
+    - text: Read the language reference
+      link: /reference/language/
+      variant: secondary
+---
+
+N# is experimental, actively developed systems language software. Its compiler targets x86-64 native code, with different capabilities across the Python bootstrap compiler and native Windows toolchain. This documentation distinguishes implemented features from planned work.
+
+## First native program
+
+```nsharp verify=42
+#link main.link
+
+class Main (
+    fn main[] -> i32 (
+        let answer: i32 = 6 * 7
+        return answer
+    )
+)
+```
+
+This program returns `42` when built and run by the host SDK. Raw BIN has no console output service. For setup instructions, use the [first lesson](/learn/01-first-program/).
+
+## Install from a verified release
+
+The source tree is versioned `0.0.7-alpha`, but a matching public archive is not verified. See [downloads](/downloads/) for available artifact status and the source build instructions. The supported paths include Windows x86-64 native tools and host compiler outputs; Linux ELF64 and PEX support are host compiler paths with their own limits. There is no bootable image or complete self-hosted compiler yet.
+
+## Choose a path
+
+- **[Learn N#](/learn/01-first-program/)** — a practical course based on repository examples.
+- **[Language reference](/reference/language/)** — syntax, types, ABI, and current limitations.
+- **[Tool documentation](/tools/nsdk/)** — NSDK, NSC, NSASM, NSLINK, and NSRUN.
+- **[Downloads and release status](/downloads/)** — available artifacts and verified version information.
+
+## Current status
+
+The source checkout identifies the kit as `0.0.7-alpha`. It contains native Windows x86-64 tools and host compiler paths for selected raw BIN, PE32+, PEX, ELF64, and `.ill` workflows. These targets do not share identical support. Public `0.0.7-alpha` release assets and an official `nsharpp.github.io` deployment were not verifiable from this checkout.

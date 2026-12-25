@@ -1,0 +1,68 @@
+---
+title: Your first N# program
+description: Understand projects, #link, and native compilation.
+---
+import LessonEditor from '../../../components/LessonEditor.astro';
+
+## Objectives
+
+- Describe N#'s current compilation model.
+- Recognize the required source and link files.
+- Build the verified arithmetic sample.
+
+## How N# runs
+
+N# is a compiled language. The current bootstrap compiler is Python-hosted and emits x86-64 native code directly. The resulting program does not contain Python or an N# runtime. The native NSDK also has a separately implemented compiler and toolchain; capabilities differ, so check the tool-specific documentation.
+
+A `.n` file begins with `#link` naming a `.link` project file. Even projects with no dependencies have a link file. The code below is the repository's `examples/arithmetic` project.
+
+```nsharp verify=42
+#link main.link
+
+class Main (
+    fn main[] -> i32 (
+        let a: i32 = 6
+        let b: i32 = 7
+        return a * b
+    )
+)
+```
+
+The adjacent `main.link` is comment-only. Build and run with the Windows host SDK from the repository root:
+
+```powershell
+py -3 nsdk.py init HelloWorld --template raw-bin
+cd HelloWorld
+py -3 ..\nsdk.py build
+py -3 ..\nsdk.py run
+```
+
+The generated raw image returns 42; it does not print text. A raw image has no implicit console or runtime. Use the `windows-console` template when you need a Windows console program.
+
+<LessonEditor />
+
+To execute the downloaded project with the host compiler from the repository root:
+
+```powershell
+py -3 nsc.py build path\to\main.n --target x86_64-none --abi nsharp64-v0 --entry Main.main --base 0x100000 --output main.bin --manifest main.json
+py -3 nsrun.py main.bin --manifest main.json
+```
+
+The runner reports `Main.main returned 42`. It executes trusted native code and is not a sandbox.
+
+## Common mistakes
+
+- Omitting `#link` or pointing it at a missing file.
+- Expecting `return 42` to print `42`.
+- Assuming the host and native NSDK support exactly the same project features.
+
+## Exercise
+
+What value does `Main.main` return? What would you need to add to make a program display text?
+
+**Solution:** It returns 42. A program needs an explicit platform output mechanism, such as the Windows console template's API calls; raw BIN has no output service.
+
+## Quick quiz
+
+1. Does a raw BIN automatically include a runtime? **No.**
+2. What file does `#link` name? **A `.link` project configuration.**

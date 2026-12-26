@@ -31,6 +31,7 @@ test('lesson progress, quiz answers, and editor controls work', async ({ page })
   await complete.click();
   await expect(page.getByRole('button', { name: 'Completed ✓' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.lesson-progress output')).toContainText('1 lesson completed');
+  await page.getByText('Show answers', { exact: true }).click();
   const firstQuiz = page.locator('.sl-markdown-content ol li').first();
   await firstQuiz.getByRole('button', { name: 'Show answer' }).click();
   await expect(firstQuiz.locator('strong')).toBeVisible();

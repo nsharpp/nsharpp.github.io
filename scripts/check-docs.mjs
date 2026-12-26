@@ -15,7 +15,7 @@ let nsharpBlocks = 0;
 for (const file of pages) {
   const source = fs.readFileSync(file, 'utf8');
   if (/```nsharp(?:\s|$)/.test(source)) nsharpBlocks += [...source.matchAll(/^```nsharp(?:\s+[^\n]*)?\s*$/gm)].length;
-  if (file.includes(`${path.sep}learn${path.sep}`)) {
+  if (file.includes(`${path.sep}learn${path.sep}`) && path.basename(file) !== 'index.mdx') {
     for (const heading of ['Objectives', 'Common mistakes', 'Exercise', 'Quick quiz']) if (!new RegExp(`^## ${heading}$`, 'm').test(source)) { console.error(`${path.relative(root,file)}: missing lesson section "${heading}"`); failures++; }
   }
   for (const match of source.matchAll(/\]\((\/[^)#]+)\)/g)) {

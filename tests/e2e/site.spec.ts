@@ -30,18 +30,18 @@ test('desktop sidebar can be hidden and restored across pages', async ({ page })
   await page.goto('/learn/01-first-program/');
   const hide = page.getByRole('button', { name: 'Hide sidebar' });
   await expect(hide).toBeVisible();
-  await expect(page.locator('.page > .sidebar')).toBeVisible();
+  await expect(page.locator('#starlight__sidebar')).toBeVisible();
   await hide.click();
   await expect(page.locator('html')).toHaveAttribute('data-sidebar-hidden', '');
-  await expect(page.locator('.page > .sidebar')).toBeHidden();
+  await expect(page.locator('#starlight__sidebar')).toBeHidden();
 
   await page.goto('/tools/nsdk/');
   const show = page.getByRole('button', { name: 'Show sidebar' });
   await expect(show).toBeVisible();
-  await expect(page.locator('.page > .sidebar')).toBeHidden();
+  await expect(page.locator('#starlight__sidebar')).toBeHidden();
   await show.click();
   await expect(page.locator('html')).not.toHaveAttribute('data-sidebar-hidden');
-  await expect(page.locator('.page > .sidebar')).toBeVisible();
+  await expect(page.locator('#starlight__sidebar')).toBeVisible();
 });
 
 test('mobile lesson stays within the viewport and keeps controls usable', async ({ page }) => {

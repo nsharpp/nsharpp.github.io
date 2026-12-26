@@ -42,10 +42,13 @@ Invoke-CheckedCommand 'git' @('push', 'origin', $Branch)
 $deadline = (Get-Date).AddSeconds($WorkflowTimeoutSeconds)
 $run = $null
 do {
-  $runsJson = (& gh run list --repo $Repository --workflow pages.yml --branch $Branch --limit 20 --json databaseId,headSha,status,conclusion,url)
+  $runsJson = (& gh run list --repo $Repository --workflow pages.yml --branch $Branch --commit $headSha --limit 1 --json databaseId,headSha,status,conclusion,url)
   if ($LASTEXITCODE -ne 0) { throw 'Could not query the GitHub Pages workflow.' }
-  $runs = @($runsJson | ConvertFrom-Json)
-  $run = $runs | Where-Object { $_.headSha -eq $headSha } | Select-Object -First 1
+  $jsonText = $runsJson -join [Environment]::NewLine
+  if (-not [string]::IsNullOrWhiteSpace($jsonText)) {
+    $runs = @($jsonText | ConvertFrom-Json)
+    $run = $runs | Where-Object { $_.headSha -eq $headSha } | Select-Object -First 1
+  }
   if ($run) { break }
   Start-Sleep -Seconds 5
 } while ((Get-Date) -lt $deadline)

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const endpoint = 'https://api.github.com/repos/Tobias30yt/nsharp-releases/releases/latest';
+const endpoint = 'https://api.github.com/repos/Tobias30yt/nsharp-releases/releases?per_page=20';
 const knownRelease = {
   status: 'available',
   tag: 'v0.0.7-alpha',
@@ -19,8 +19,10 @@ let data = { ...knownRelease, checkedAt: new Date().toISOString(), source: 'veri
 try {
   const response = await fetch(endpoint, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'nsharp-docs-build' }, signal: AbortSignal.timeout(6000) });
   if (response.ok) {
-    const release = await response.json();
-    data = { status: 'available', tag: release.tag_name, name: release.name, url: release.html_url, checkedAt: new Date().toISOString(), source: 'github-release-api', assets: (release.assets || []).map(asset => ({ name: asset.name, url: asset.browser_download_url, size: asset.size, digest: asset.digest || null })) };
+    const releases = await response.json();
+    const release = releases.filter(item => !item.draft).sort((a, b) => Date.parse(b.published_at || b.created_at) - Date.parse(a.published_at || a.created_at))[0];
+    if (release) data = { status: 'available', tag: release.tag_name, name: release.name, url: release.html_url, checkedAt: new Date().toISOString(), source: 'github-release-api', assets: (release.assets || []).map(asset => ({ name: asset.name, url: asset.browser_download_url, size: asset.size, digest: asset.digest || null })) };
+    else data.reason = 'No published GitHub release was returned';
   } else data.reason = `GitHub release API returned HTTP ${response.status}`;
 } catch (error) { data.reason = `Release lookup failed: ${error.message}`; }
 const output = path.resolve('public/releases.json');

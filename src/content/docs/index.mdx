@@ -30,9 +30,9 @@ class Main (
 
 This program returns `42` when built and run by the host SDK. Raw BIN has no console output service. For setup instructions, use the [first lesson](/learn/01-first-program/).
 
-## Install from a verified release
+## Install from the current release
 
-The source tree is versioned `0.0.7-alpha`, but a matching public archive is not verified. See [downloads](/downloads/) for available artifact status and the source build instructions. The supported paths include Windows x86-64 native tools and host compiler outputs; Linux ELF64 and PEX support are host compiler paths with their own limits. There is no bootable image or complete self-hosted compiler yet.
+The public **0.0.7-alpha** prerelease includes the Windows x86-64 SDK archive, checksum, and installer. Start with the [download and install guide](/downloads/). The native compiler has completed repeated self-compilation on Windows x64, while the host and native toolchains still support different language and target subsets.
 
 ## Choose a path
 
@@ -43,4 +43,4 @@ The source tree is versioned `0.0.7-alpha`, but a matching public archive is not
 
 ## Current status
 
-The source checkout identifies the kit as `0.0.7-alpha`. It contains native Windows x86-64 tools and host compiler paths for selected raw BIN, PE32+, PEX, ELF64, and `.ill` workflows. These targets do not share identical support. Public `0.0.7-alpha` release assets and an official `nsharpp.github.io` deployment were not verifiable from this checkout.
+The current public release is `0.0.7-alpha` for Windows x86-64. Host tools also support selected PE32+, PEX, and ELF64 workflows. Read the [release and capability status](/reference/release-status/) before choosing a target; the toolchains do not share identical support. This documentation is published at `nsharpp.github.io` from its separate repository.

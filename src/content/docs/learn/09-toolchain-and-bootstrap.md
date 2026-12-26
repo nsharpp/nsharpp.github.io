@@ -1,6 +1,6 @@
 ---
 title: Toolchain and bootstrap stages
-description: Understand the host and native tools and the bounded self-hosting milestone.
+description: Understand the host and native tools and the verified self-compilation milestone.
 ---
 
 ## Objectives
@@ -15,9 +15,9 @@ NSDK creates and builds a project. NSC checks and compiles N# source. NSASM asse
 
 ## Self-hosting status
 
-The bootstrap compiler builds the native compiler, and later native compiler stages rebuild the same compiler source. The checked Windows x64 Stage 2, Stage 3, and Stage 4 outputs were byte-identical. That is evidence for repeated self-compilation of this compiler source on that target. It does not show that the full language is implemented, that all compiler inputs behave equivalently, or that other targets are self-hosted.
+The bootstrap compiler builds the native compiler, and later native compiler stages rebuild the same compiler source. For the checked Windows x64 build, Stage 2, Stage 3, and Stage 4 outputs were byte-identical. This is evidence for repeated self-compilation of this compiler source on that target. It does not show that the full language is implemented, that all compiler inputs behave equivalently, or that other targets are self-hosted.
 
-Native `.ill` package resolution, strings and aggregates remain incomplete in the native compiler. Check [NSC](/tools/nsc/) and [self-hosting status](/reference/release-status/) before relying on a host-only feature.
+The native compiler has grown beyond its earlier source-only package path: the current SDK validates and statically links supported N# and COFF members from `.ill` packages. It still has a narrower language subset than the host compiler, including incomplete string and aggregate support. Check [NSC](/tools/nsc/) and [release status](/reference/release-status/) before relying on a feature.
 
 ## Common mistakes
 
@@ -29,9 +29,21 @@ Native `.ill` package resolution, strings and aggregates remain incomplete in th
 
 Which tool runs a trusted raw image, and does it provide a security sandbox?
 
-**Solution:** NSRUN runs the image. No, it is not a sandbox.
+<details>
+<summary>Show solution</summary>
+
+NSRUN runs the image. No, it is not a sandbox.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. Which tool assembles AMD64 assembly? **NSASM.**
 2. Does Stage 2–4 byte equality prove all N# features are implemented? **No.**
+
+</details>

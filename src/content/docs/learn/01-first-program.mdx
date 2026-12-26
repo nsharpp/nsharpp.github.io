@@ -8,11 +8,24 @@ import LessonEditor from '../../../components/LessonEditor.astro';
 
 - Describe N#'s current compilation model.
 - Recognize the required source and link files.
-- Build the verified arithmetic sample.
+- Build and run a Windows console template.
+- Explain why the arithmetic sample returns a value but prints nothing.
 
 ## How N# runs
 
 N# is a compiled language. The current bootstrap compiler is Python-hosted and emits x86-64 native code directly. The resulting program does not contain Python or an N# runtime. The native NSDK also has a separately implemented compiler and toolchain; capabilities differ, so check the tool-specific documentation.
+
+For the hands-on path, install the Windows x86-64 SDK from [Downloads](/downloads/), then create a console project in PowerShell:
+
+```powershell
+nsdk init HelloWorld --template windows-console
+cd HelloWorld
+nsdk check
+nsdk build
+nsdk run
+```
+
+The console template prints `Hello World!` using Windows APIs. The smaller sample below uses raw BIN instead, so it returns a number and prints nothing. This distinction is the first useful model to keep in mind: a return value is not terminal output.
 
 A `.n` file begins with `#link` naming a `.link` project file. Even projects with no dependencies have a link file. The code below is the repository's `examples/arithmetic` project.
 
@@ -28,27 +41,20 @@ class Main (
 )
 ```
 
-The adjacent `main.link` is comment-only. Build and run with the Windows host SDK from the repository root:
+The adjacent `main.link` can be empty or comment-only when the program has no selected libraries. A raw project has no console service. Use the `windows-console` template above when you need visible text.
 
-```powershell
-py -3 nsdk.py init HelloWorld --template raw-bin
-cd HelloWorld
-py -3 ..\nsdk.py build
-py -3 ..\nsdk.py run
-```
-
-The generated raw image returns 42; it does not print text. A raw image has no implicit console or runtime. Use the `windows-console` template when you need a Windows console program.
+The generated raw image returns 42; it does not print text. It has no implicit console or runtime.
 
 <LessonEditor />
 
-To execute the downloaded project with the host compiler from the repository root:
+The editor can copy or download this sample. To run the exact arithmetic source with the host Python compiler, use the compiler checkout and run:
 
 ```powershell
 py -3 nsc.py build path\to\main.n --target x86_64-none --abi nsharp64-v0 --entry Main.main --base 0x100000 --output main.bin --manifest main.json
 py -3 nsrun.py main.bin --manifest main.json
 ```
 
-The runner reports `Main.main returned 42`. It executes trusted native code and is not a sandbox.
+The runner reports `Main.main returned 42`. It executes trusted native code and is not a sandbox. Most learners can stay on the installed NSDK path above; this host command is useful when comparing the two toolchains.
 
 ## Common mistakes
 
@@ -60,9 +66,21 @@ The runner reports `Main.main returned 42`. It executes trusted native code and 
 
 What value does `Main.main` return? What would you need to add to make a program display text?
 
-**Solution:** It returns 42. A program needs an explicit platform output mechanism, such as the Windows console template's API calls; raw BIN has no output service.
+<details>
+<summary>Show solution</summary>
+
+It returns 42. A program needs an explicit platform output mechanism, such as the Windows console template's API calls; raw BIN has no output service.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. Does a raw BIN automatically include a runtime? **No.**
 2. What file does `#link` name? **A `.link` project configuration.**
+
+</details>

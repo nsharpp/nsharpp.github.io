@@ -54,7 +54,7 @@ Supported statements include declarations, assignment, function-call expression 
 
 ## Memory and data layout
 
-The host compiler supports local scalar values, pointers, arrays, structs, static scalar data and string views. Dereferencing, pointer arithmetic and pointer writes require `unsafe`. Array indexing is also an unsafe operation in the host compiler. Local aggregate arguments are passed by reference under the internal N# ABI; aggregate returns are not implemented. Struct fields use natural alignment and padding in the host compiler.
+The host compiler supports local scalar values, pointers, arrays, structs, static scalar data and string views. Dereferencing, pointer arithmetic and pointer writes require `unsafe`. Array indexing is also an unsafe operation in the host compiler. Fixed-size arrays are implemented in the native compiler too; it diagnoses constant out-of-range indices and emits a runtime trap for dynamic out-of-range indices. Local aggregate arguments are passed by reference under the host compiler's internal N# ABI; aggregate returns are not implemented. Struct fields use natural alignment and padding in the host compiler.
 
 The `nsharp64-v0` ABI is an internal scalar calling convention. It uses integer argument registers and stack arguments, and returns scalar results in EAX/RAX. It is not a general Windows x64 or System V interoperability promise. C interoperability exists only for explicitly selected host `.ill` packages containing compatible ELF64 objects and supported relocations.
 
@@ -62,7 +62,7 @@ The `nsharp64-v0` ABI is an internal scalar calling convention. It uses integer 
 
 `import Namespace.symbol` requests a package export. `import "header.h"` requests a C header for supported host package workflows. `.link` files can list `.n` sources and `.ill` packages, declare `#autoimport source.n [import Namespace.symbol]`, and identify excluded package code with `#compile.exclude:`.
 
-The native NSDK/compiler path does not yet support `.ill` package resolution or linking. Host package support does not imply native NSDK support.
+Both toolchains support selected `.ill` package workflows, but their package formats and implementation boundaries differ. The native SDK statically links N# source and supported AMD64 COFF members; it does not compile C-source package members or import C headers. The host compiler has additional package and C interoperability paths. Check the [NSDK reference](/tools/nsdk/) for native package limits.
 
 ## Lexical forms
 

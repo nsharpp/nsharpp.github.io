@@ -13,7 +13,7 @@ The verified native CLI reports:
 nsc.exe version|help|check <file.n>|build <file.n> -o <file.exe>
 ```
 
-It also supports capability reporting, direct PE32+ executable builds and AMD64 COFF object output through the native toolchain. Check and build validate the source subset accepted by that compiler build. Native NSC emits Windows PE executables; native multi-object workflows use COFF plus NSLINK.
+It also supports capability reporting, direct PE32+ executable builds and AMD64 COFF object output through the native toolchain. Check and build validate the source subset accepted by that compiler build. Native NSC emits Windows PE executables; native multi-object workflows use COFF plus NSLINK. The native SDK can statically link supported `.ill` package members written in N# or supplied as AMD64 COFF objects.
 
 ## Host compiler workflows
 
@@ -28,4 +28,4 @@ Raw `.bin` is the primary freestanding output. Host builds also support selected
 
 ## Important constraints
 
-The `nsharp64-v0` convention is custom and limited. It is not a general platform ABI. Native compiler support is incomplete for `.ill` packages, aggregate ABI forms, and other features listed in the [language overview](/reference/language/). Builds fail for unsupported constructs rather than providing an implicit runtime.
+The `nsharp64-v0` convention is custom and limited. It is not a general platform ABI. Native packages do not compile C source or import C headers, and the native language subset still lacks some host features, including complete string and aggregate support. See the [language overview](/reference/language/) and [release status](/reference/release-status/) before relying on a feature. Builds fail for unsupported constructs rather than providing an implicit runtime.

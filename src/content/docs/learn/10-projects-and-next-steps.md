@@ -13,14 +13,15 @@ description: Pick a verified N# project shape and understand its output contract
 
 The repository includes executable-source examples under `examples/arithmetic`, `examples/control-flow`, and `examples/multifile`. They return values from N# entry functions; the first two use the host compiler's flat image path. The multifile example shows one `.link` project selecting another source file. Start with one of these before adding pointers, unsafe memory operations, package imports, or platform calls.
 
-For an installed SDK, `nsdk init HelloWorld --template raw-bin` creates a minimal freestanding project. `nsdk init ConsoleApp --template windows-console` chooses a Windows-specific output path. Raw BIN has no output API by itself; the Windows console template uses Windows APIs. These templates and the host compiler's PE/ELF/PEX output paths are distinct project choices.
+For an installed SDK, `nsdk init HelloWorld --template windows-console` creates a Windows console project. Run `nsdk check`, `nsdk build`, and `nsdk run` in that directory; the program prints `Hello World!`. For a minimal freestanding project, choose `raw-bin` instead. Raw BIN has no output API by itself. These templates are distinct from the host compiler's PE/ELF/PEX output paths.
 
 ## Project progression
 
-1. Build the arithmetic example and confirm the runner reports its return value.
-2. Read the control-flow example and trace the loop result.
-3. Build the multifile project to see qualified calls across `.n` files.
-4. Explore optional host `.ill` packages only after reviewing their explicit exports and platform object requirements.
+1. Start from the Windows console template and confirm `nsdk run` prints `Hello World!`.
+2. Change the program's return value, then run `nsdk check` before building again.
+3. Use the control-flow lesson to calculate a value with a loop and verify the result.
+4. Split a helper function into a second `.n` file and call it through its scope name.
+5. Add an `.ill` package only after checking its exports, dependencies, and compatibility with the compiler selected by NSDK.
 
 There is no verified bootable or bare-metal image target in this checkout. Hardware intrinsics and a complete platform ABI are also unavailable.
 
@@ -32,11 +33,23 @@ There is no verified bootable or bare-metal image target in this checkout. Hardw
 
 ## Exercise
 
-Which example should you inspect for a function call across source files?
+What should you verify before adding an `.ill` dependency?
 
-**Solution:** `examples/multifile`.
+<details>
+<summary>Show solution</summary>
+
+That the project selects the intended package, the symbol is exported and imported, dependencies match their required versions, and the selected toolchain supports the package member formats.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. Which template is Windows-specific and creates console output? **`windows-console`.**
 2. Are `.ill` packages linked automatically? **No; host projects select packages explicitly.**
+
+</details>

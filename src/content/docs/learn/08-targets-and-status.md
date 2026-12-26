@@ -9,9 +9,9 @@ description: Choose a supported output and understand what is still experimental
 - Choose an appropriate starting project template.
 - Separate implemented features from planned system programming goals.
 
-The bootstrap compiler supports raw flat x86-64 BIN output and limited Windows PE32+ output for N# programs with data. The host SDK also has Linux ELF64 executable support. Native NSDK supports raw BIN/freestanding, Windows console, Windows GUI, and Linux ELF64 templates, but its implementation differs from the host toolchain. Check the release status and tool reference for the exact capabilities of the installed version.
+The native Windows SDK supports raw BIN/freestanding, Windows console, Windows GUI, and Linux ELF64 project targets. The host compiler also supports selected PE32+, PhobOS PEX, ELF64 and package/object workflows. These lists describe different implementations; check the command reference for the tool your project actually runs.
 
-Native NSC has completed repeated self-compilation through its current Stage 1–4 Windows x64 chain, with byte-identical later stages documented for that build. This is a real self-hosting milestone, but not proof that the full language is implemented. Bare-metal/UEFI targets, kernel APIs, hardware intrinsics, a complete platform ABI, and general-purpose runtime facilities remain unsupported or planned.
+Native NSC has completed repeated self-compilation through its Windows x64 Stage 1–4 chain, with Stages 2–4 byte-identical for the checked compiler source. That is a useful compiler milestone, not proof that every language feature is implemented. UEFI, bootable images, kernel APIs, hardware intrinsics, a complete platform ABI, and general-purpose runtime facilities remain unsupported.
 
 To explore projects, start with the repository's examples: `examples/arithmetic`, `examples/control-flow`, and `examples/multifile`. Their results are respectively return values, not console text. For an actual console greeting, use the NSDK `windows-console` template, which calls Windows APIs.
 
@@ -25,9 +25,21 @@ To explore projects, start with the repository's examples: `examples/arithmetic`
 
 Which sample is best for learning cross-file function calls?
 
-**Solution:** `examples/multifile`.
+<details>
+<summary>Show solution</summary>
+
+`examples/multifile`.
+
+</details>
 
 ## Quick quiz
 
-1. Is bare-metal development currently implemented? **No.**
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
+1. Is UEFI or bootable image generation currently implemented? **No.**
 2. Does a raw image itself provide console output? **No.**
+
+</details>

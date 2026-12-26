@@ -36,6 +36,16 @@ class Main (
 
 The loop adds 1 through 6, so `sum[6]` is 21. The condition is true, and `main` returns 42. N# also supports `break` and `continue` in loops.
 
+| End of iteration | `i` | `total` |
+| --- | ---: | ---: |
+| start | 0 | 0 |
+| 1 | 1 | 1 |
+| 2 | 2 | 3 |
+| 3 | 3 | 6 |
+| 4 | 4 | 10 |
+| 5 | 5 | 15 |
+| 6 | 6 | 21 |
+
 **Expected result:** exit value 42; no output text.
 
 ## Common mistakes
@@ -48,9 +58,21 @@ The loop adds 1 through 6, so `sum[6]` is 21. The condition is true, and `main` 
 
 What is the value of `total` after the loop finishes?
 
-**Solution:** `1 + 2 + 3 + 4 + 5 + 6 = 21`.
+<details>
+<summary>Show solution</summary>
+
+`1 + 2 + 3 + 4 + 5 + 6 = 21`.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. What makes `i` legal to update? **It is declared with `var`.**
 2. Which branch runs when the comparison is false? **The `else` block.**
+
+</details>

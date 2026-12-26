@@ -3,19 +3,38 @@ title: Downloads and release status
 description: Verified N# SDK artifacts and installation guidance.
 ---
 
-## Latest verified source version
+## Current public release
 
-The repository version is **0.0.7-alpha**. The checked-in `dist/` directory contains a Windows x86-64 portable archive for **0.0.6-alpha**, not 0.0.7-alpha. The release status notes that no public release has been verified. This page therefore does not present an unverified MSI or archive as the latest downloadable release.
+The latest verified release is **N# Development Kit 0.0.7-alpha** for Windows x86-64. It is an alpha release; the installer and portable archive have been published and checked against the release assets.
 
-For source and current build instructions, use the [N# repository](https://github.com/Tobias30yt/nsharp). The project README describes building the portable SDK from source. Verify the archive checksum distributed with a release before installing it.
+- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip)
+- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip.sha256)
+- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi)
+- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi.sha256)
+- [View the full release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.0.7-alpha)
+
+Archive SHA-256: `6129914f88f1b67ea67b611e3a253c8493e12dcbcc7503412b72a07f83e50eb1`.
+Installer SHA-256: `272afeff8ed1e382a161d1511cebe5b8f4e37b294ea2bcc0ecac4dbea7119b50`.
+
+Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.0.7-alpha-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
 
 ## Installation
 
-When a matching SDK release is available, extract the Windows x86-64 archive and follow the included instructions. The current documented quick start uses `nsdk init`, `nsdk check`, `nsdk build`, and `nsdk run`. See the [NSDK reference](/tools/nsdk/).
+To install, run the MSI or extract the portable archive. For the archive, open PowerShell in its extracted directory and follow its included setup instructions. Then create and run a console project:
 
-Linux release archives and current public checksums are not confirmed in this checkout.
+```powershell
+nsdk init HelloWorld --template windows-console
+cd HelloWorld
+nsdk check
+nsdk build
+nsdk run
+```
 
-The build also publishes the latest release API result at [`releases.json`](/releases.json). If the API cannot be reached or has no release, that file records the lookup as unavailable and this page continues to show the verified local status above.
+See the [NSDK reference](/tools/nsdk/) for project and target details.
+
+The 0.0.7-alpha release assets currently provide the Windows x86-64 SDK. The host compiler has additional output targets, but that does not mean a matching Linux SDK archive is available.
+
+The build refreshes the release metadata at [`releases.json`](/releases.json). The direct download links above point to the verified 0.0.7-alpha release.
 
 <section aria-live="polite" data-release-feed>
   <p>Checking the latest release metadata…</p>

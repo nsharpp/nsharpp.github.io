@@ -9,11 +9,11 @@ description: Learn the implemented .ill format and its current toolchain limits.
 - Understand explicit selection and exports.
 - Distinguish host SDK support from native SDK support.
 
-The host toolchain supports `.ill` ZIP packages with a manifest and mandatory `.exports` declarations. Projects explicitly select package files in `.link`; libraries are not linked automatically. The package API controls which symbols may be imported. Source packages can be linked statically by the host compiler. C interoperability and native object support have additional format and ABI constraints described in the language and SDK reference.
+An `.ill` package is a ZIP package with a manifest and explicit `.exports` declarations. Projects select package files in `.link`; libraries are not linked automatically. The export list defines the package boundary, and source code imports only the symbols it uses.
 
-The native NSDK does not yet implement `.ill` parsing, dependency resolution, export validation, or static linking. Therefore this topic is supported by the host toolchain only. Verify which compiler your project invokes before following package instructions.
+The host compiler and native SDK both support selected `.ill` workflows, but their capabilities differ. The native SDK validates manifests, exports, exact-version dependencies, and imports, then statically links N# source or supported AMD64 COFF object members. It can also create native library packages. Native package builds do not compile C source or import C headers. The host toolchain has additional C interoperability paths, which still depend on object format and ABI compatibility. Check the [NSDK reference](/tools/nsdk/) for the current limits.
 
-No code example is included here because package operations depend on a host SDK project and explicit compiler selection; the technical reference documents the full verified manifest and command syntax.
+Before adding a package, answer three questions: which exact package file is selected, which names does it export, and which of those names does your source import? If any answer is implicit, the project configuration is incomplete.
 
 ## Common mistakes
 
@@ -25,9 +25,21 @@ No code example is included here because package operations depend on a host SDK
 
 Does selecting an `.ill` package automatically expose every symbol?
 
-**Solution:** No. Only names declared in the package exports and imported by the program are available across package boundaries.
+<details>
+<summary>Show solution</summary>
+
+No. The package must export a name, and the program must explicitly import it.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. What file declares a package's public API? **Its `.exports` file.**
-2. Does native NSDK currently link `.ill` packages? **No.**
+2. Does the native SDK compile C source members in `.ill` packages? **No.**
+
+</details>

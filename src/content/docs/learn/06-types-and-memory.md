@@ -9,11 +9,26 @@ description: Understand the implemented scalar model and safety boundaries.
 - Describe what `unsafe` marks.
 - Recognize memory features that remain limited.
 
-N# implements fixed-width integer types (`i8` through `i64`, `u8` through `u64`), pointer-sized integer types, and `bool`. It also supports local pointers, address-of, dereference and scaled pointer arithmetic. Dereferencing and pointer arithmetic require an `unsafe` block. Fixed-size local arrays and local structs are implemented, but array indexing requires `unsafe` in the bootstrap compiler and dynamic bounds checks are not generally provided there. The native compiler has its own feature subset; consult its current status before using those capabilities.
+N# implements fixed-width integer types (`i8` through `i64`, `u8` through `u64`), pointer-sized integer types, and `bool`. Fixed-size arrays are supported by both compilers. This sample reads and writes an array element inside `unsafe`:
 
-`sizeof[T]` and `alignof[T]` are available for supported types. The current ABI is not a complete platform ABI. Aggregate returns, broad external interoperability, heap allocation, and a standard runtime are not available as general language services.
+```nsharp verify=42
+#link main.link
 
-There is no code block here: memory examples require careful project-specific validation, and this lesson focuses on the contract and its limits.
+class Main (
+    fn main[] -> i32 (
+        var values: [3]i32 = [10, 20, 30]
+        unsafe (
+            values[1] = 40
+            if values[0] == 10 && values[1] == 40 && values[2] == 30 (return 42)
+        )
+        return 0
+    )
+)
+```
+
+The host compiler requires `unsafe` for array indexing. The native compiler diagnoses constant out-of-range indices and traps on dynamic out-of-range access; do not assume every toolchain reports a bad index in the same way. Local pointers, address-of, dereference and scaled pointer arithmetic are also supported, with dereference and pointer arithmetic requiring `unsafe`.
+
+`sizeof[T]` and `alignof[T]` are available for supported types. The current ABI is not a complete platform ABI. Aggregate returns, broad external interoperability, heap allocation, and a standard runtime are not available as general language services. Native and host support for strings and aggregates differs; check the [language reference](/reference/language/) before using those features.
 
 ## Common mistakes
 
@@ -23,11 +38,23 @@ There is no code block here: memory examples require careful project-specific va
 
 ## Exercise
 
-Why does a pointer dereference need additional care?
+Why is the array access inside `unsafe`?
 
-**Solution:** The compiler cannot guarantee that the address is valid or that the pointed-to storage is alive and correctly aligned.
+<details>
+<summary>Show solution</summary>
+
+The compiler does not provide general dynamic bounds checking for the host array operation, so the programmer must ensure each index is valid. `unsafe` marks that responsibility.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. Does N# automatically provide a heap? **No.**
 2. Are array bounds always dynamically checked? **No.**
+
+</details>

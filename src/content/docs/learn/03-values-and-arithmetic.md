@@ -9,21 +9,22 @@ description: Use typed locals and expressions.
 - Distinguish immutable `let` from mutable `var`.
 - Trace an integer arithmetic expression.
 
-This repository sample compiles to a native image whose entry result is 42:
+Here `score` changes, so it uses `var`. The final binding uses `let` because it is not reassigned:
 
 ```nsharp verify=42
 #link main.link
 
 class Main (
     fn main[] -> i32 (
-        let a: i32 = 6
-        let b: i32 = 7
-        return a * b
+        var score: i32 = 40
+        score = score + 2
+        let answer: i32 = score
+        return answer
     )
 )
 ```
 
-`let` declares a local binding that cannot be reassigned. `var` is used when a local will change. The type checker supports signed and unsigned integers through 64 bits, `isize`, `usize`, and `bool`; `void` can be used as a function result. Integer widths and signedness matter for casts and operations. Arithmetic wraps to the declared width. Division by zero and some overflow edge cases are outside defined execution.
+`let` declares a local binding that cannot be reassigned. `var` is used when a local will change. You can write a type explicitly, as in `score: i32`, or infer it from an initializer. The type checker supports signed and unsigned integers through 64 bits, `isize`, `usize`, and `bool`; `void` can be used as a function result. Integer widths and signedness matter for casts and operations. Arithmetic wraps to the declared width. Division by zero and some overflow edge cases are outside defined execution.
 
 **Expected result:** exit value 42 when the generated image is run with the supported runner. No text is printed.
 
@@ -35,11 +36,23 @@ class Main (
 
 ## Exercise
 
-Trace the return expression in the sample.
+Why is `score` declared with `var`, while `answer` can use `let`?
 
-**Solution:** `6 * 7` is `42`.
+<details>
+<summary>Show solution</summary>
+
+`score` is reassigned; `answer` is assigned once and then returned.
+
+</details>
 
 ## Quick quiz
 
+Try to answer from memory before opening the key.
+
+<details>
+<summary>Show answers</summary>
+
 1. Which declaration is intended for a changing local? **`var`.**
 2. Is an output runtime automatically linked? **No.**
+
+</details>

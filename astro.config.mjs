@@ -23,6 +23,7 @@ export default defineConfig({
       { tag: 'meta', attrs: { name: 'theme-color', content: '#101318' } },
       { tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap-index.xml' } },
       { tag: 'script', attrs: { src: '/scripts/lesson-progress.js', type: 'module' } },
+      { tag: 'script', attrs: { src: '/scripts/sidebar-toggle.js', type: 'module' } },
     ],
   })],
 });

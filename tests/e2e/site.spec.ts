@@ -25,9 +25,29 @@ test('desktop page navigation cards keep readable width across sections', async 
   }
 });
 
+test('desktop sidebar can be hidden and restored across pages', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/learn/01-first-program/');
+  const hide = page.getByRole('button', { name: 'Hide sidebar' });
+  await expect(hide).toBeVisible();
+  await expect(page.locator('.page > .sidebar')).toBeVisible();
+  await hide.click();
+  await expect(page.locator('html')).toHaveAttribute('data-sidebar-hidden', '');
+  await expect(page.locator('.page > .sidebar')).toBeHidden();
+
+  await page.goto('/tools/nsdk/');
+  const show = page.getByRole('button', { name: 'Show sidebar' });
+  await expect(show).toBeVisible();
+  await expect(page.locator('.page > .sidebar')).toBeHidden();
+  await show.click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-sidebar-hidden');
+  await expect(page.locator('.page > .sidebar')).toBeVisible();
+});
+
 test('mobile lesson stays within the viewport and keeps controls usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/learn/01-first-program/');
+  await expect(page.getByRole('button', { name: 'Hide sidebar' })).not.toBeVisible();
   const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
   await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();

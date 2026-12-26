@@ -13,7 +13,7 @@ import LessonEditor from '../../../components/LessonEditor.astro';
 
 ## How N# runs
 
-N# is a compiled language. The current bootstrap compiler is Python-hosted and emits x86-64 native code directly. The resulting program does not contain Python or an N# runtime. The native NSDK also has a separately implemented compiler and toolchain; capabilities differ, so check the tool-specific documentation.
+N# is a compiled language. The 0.0.7-alpha Windows SDK ships native NSDK and NSC executables. They are self-hosted and do not require Python to install, build, or run N# programs. A Python-hosted compiler remains available as an optional bootstrap and host workflow, but it is not the tool this course starts with.
 
 For the hands-on path, install the Windows x86-64 SDK from [Downloads](/downloads/), then create a console project in PowerShell:
 
@@ -47,7 +47,7 @@ The generated raw image returns 42; it does not print text. It has no implicit c
 
 <LessonEditor />
 
-The editor can copy or download this sample. To run the exact arithmetic source with the host Python compiler, use the compiler checkout and run:
+The editor can copy or download this sample. **Optional host-compiler path:** if you have the compiler source checkout and Python installed, run the exact arithmetic source with:
 
 ```powershell
 py -3 nsc.py build path\to\main.n --target x86_64-none --abi nsharp64-v0 --entry Main.main --base 0x100000 --output main.bin --manifest main.json

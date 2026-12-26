@@ -13,7 +13,7 @@ hero:
       variant: secondary
 ---
 
-N# is experimental, actively developed systems language software. Its compiler targets x86-64 native code, with different capabilities across the Python bootstrap compiler and native Windows toolchain. This documentation distinguishes implemented features from planned work.
+N# is experimental, actively developed systems language software. The 0.0.7-alpha Windows SDK ships a native, self-hosted compiler and tools; installed commands do not need Python. An optional Python-hosted compiler remains for bootstrap and additional host workflows. Their capabilities differ, so this documentation identifies which tool supports each feature.
 
 ## First native program
 
@@ -28,7 +28,7 @@ class Main (
 )
 ```
 
-This program returns `42` when built and run by the host SDK. Raw BIN has no console output service. For setup instructions, use the [first lesson](/learn/01-first-program/).
+This program returns `42` when built as a raw BIN. Raw BIN has no console output service. To print text with the installed native SDK, use the Windows console template in the [first lesson](/learn/01-first-program/).
 
 ## Install from the current release
 

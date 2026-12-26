@@ -6,9 +6,9 @@ description: Searchable definitions for N# and its toolchain.
 <dl>
   <dt><code>.ill</code></dt><dd>A versioned ZIP-based N# library package format. Host tools validate package contents and support selected static linking; native NSDK package linking is incomplete.</dd>
   <dt>ABI</dt><dd>The calling and data exchange rules used by compiled functions. <code>nsharp64-v0</code> is N#'s limited internal scalar convention, not a complete platform ABI.</dd>
-  <dt>Bootstrap compiler</dt><dd>The Python-hosted compiler used to seed native compiler stages.</dd>
+  <dt>Bootstrap compiler</dt><dd>The optional Python-hosted compiler used at SDK build time to seed the first native compiler stage. Users of the 0.0.7-alpha SDK do not need Python.</dd>
   <dt>NSASM</dt><dd>The native assembler tool in the N# toolchain.</dd>
-  <dt>NSC</dt><dd>The N# compiler, available as a Python-hosted compiler and a native Windows compiler with different support.</dd>
+  <dt>NSC</dt><dd>The N# compiler. The 0.0.7-alpha Windows SDK ships the native self-hosted compiler; an optional Python-hosted implementation remains for bootstrap and host workflows.</dd>
   <dt>NSDK</dt><dd>The N# Development Kit project and build tool.</dd>
   <dt>NSLINK</dt><dd>The native linker for supported object and executable workflows.</dd>
   <dt>NSRUN</dt><dd>A runner for trusted flat native images. It is not a sandbox.</dd>

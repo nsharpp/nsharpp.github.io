@@ -3,7 +3,7 @@ title: NSC compiler
 description: N# compiler commands and supported output paths.
 ---
 
-NSC checks and compiles N# source. The repository has a Python host compiler and a native Windows compiler; their language and output capabilities differ. Use `nsc help` and `nsc capabilities --json` from the exact installed build as the command contract for that build.
+NSC checks and compiles N# source. The 0.0.7-alpha SDK ships a native, self-hosted Windows compiler; Python is not needed to use it. The optional Python-hosted compiler remains available for bootstrap and additional host workflows, with different language and output capabilities. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
 
 ## Native compiler commands
 

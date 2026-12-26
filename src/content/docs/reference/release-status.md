@@ -9,7 +9,7 @@ This page separates the released Windows SDK from features available only in the
 
 ## Current release
 
-**N# Development Kit 0.0.7-alpha** is the current public prerelease for Windows x86-64. The release includes the portable SDK ZIP, its SHA-256 checksum, the Windows MSI, and the MSI checksum. The published MSI passed install, upgrade from 0.0.6, uninstall, and fresh-install checks; the installed SDK reports version 0.0.7-alpha and `nsdk doctor` passes.
+**N# Development Kit 0.0.7-alpha** is the current public prerelease for Windows x86-64. It ships native, self-hosted SDK tools; Python is not required for normal installation or use. The release includes the portable SDK ZIP, its SHA-256 checksum, the Windows MSI, and the MSI checksum. The published MSI passed install, upgrade from 0.0.6, uninstall, and fresh-install checks; the installed SDK reports version 0.0.7-alpha and `nsdk doctor` passes.
 
 - [Release notes and all assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.0.7-alpha)
 - [Download and checksum instructions](/downloads/)

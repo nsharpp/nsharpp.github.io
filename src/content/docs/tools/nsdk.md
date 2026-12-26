@@ -3,7 +3,7 @@ title: NSDK development kit
 description: Native project management and build workflows.
 ---
 
-NSDK creates and builds projects using the installed native N# tools. The verified native CLI reports commands for `version`, `help`, `init`, `check`, `build`, `run`, `clean`, `doctor`, `env`, `targets`, `libraries`, `inspect`, and `test`.
+NSDK creates and builds projects using the installed native N# tools. In the 0.0.7-alpha Windows SDK, NSDK is a native executable and does not require Python. The verified native CLI reports commands for `version`, `help`, `init`, `check`, `build`, `run`, `clean`, `doctor`, `env`, `targets`, `libraries`, `inspect`, and `test`.
 
 ## Quick start
 

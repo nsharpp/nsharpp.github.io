@@ -14,13 +14,15 @@ test('desktop page has no detectable accessibility violations', async ({ page })
   expect(results.violations).toEqual([]);
 });
 
-test('desktop lesson navigation cards keep readable width', async ({ page }) => {
+test('desktop page navigation cards keep readable width across sections', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto('/learn/');
-  const cards = page.locator('.pagination-links a');
-  await expect(cards).toHaveCount(2);
-  const widths = await cards.evaluateAll(links => links.map(link => link.getBoundingClientRect().width));
-  expect(widths.every(width => width >= 250)).toBe(true);
+  for (const route of ['/', '/learn/', '/learn/01-first-program/', '/downloads/', '/reference/language/', '/tools/nsdk/', '/learn/21-capstone/']) {
+    await page.goto(route);
+    const cards = page.locator('.pagination-links a');
+    await expect(cards.first(), `${route} should have a visible navigation card`).toBeVisible();
+    const widths = await cards.evaluateAll(links => links.map(link => link.getBoundingClientRect().width));
+    expect(widths.every(width => width >= 250), `${route} navigation card widths`).toBe(true);
+  }
 });
 
 test('mobile lesson stays within the viewport and keeps controls usable', async ({ page }) => {

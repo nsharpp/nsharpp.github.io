@@ -14,7 +14,7 @@ body.home { margin:0; background:var(--n-bg); color:var(--n-ink); font-family:In
 .sidebar-toggle { border:1px solid var(--sl-color-gray-5); border-radius:.4rem; padding:.35rem .6rem; background:var(--sl-color-bg-nav); color:var(--sl-color-text); font:inherit; font-size:var(--sl-text-xs); white-space:nowrap; cursor:pointer; }
 .sidebar-toggle:hover { border-color:var(--sl-color-gray-2); color:var(--sl-color-white); }
 @media (min-width:50rem) {
-  html[data-sidebar-hidden] { --sl-sidebar-width:0rem; --sl-content-inline-start:0rem; }
+  html[data-sidebar-hidden] { --sl-content-inline-start:0rem; }
   html[data-sidebar-hidden] .page > .sidebar { display:none; }
 }
 .nsharp-editor { padding:1rem; margin:1.5rem 0; border:1px solid var(--n-line); border-radius:8px; background:var(--n-panel); color:var(--n-ink); }.nsharp-editor h2 { margin-top:0; }.nsharp-editor p { color:var(--n-muted); line-height:1.6; }.nsharp-editor label { display:block; font-size:.85rem; font-weight:650; margin:.8rem 0 .4rem; }.nsharp-editor textarea { width:100%; min-height:200px; resize:vertical; border:1px solid var(--n-line); border-radius:5px; background:var(--n-bg); color:var(--n-ink); padding:1rem; font: .9rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:4; }.editor-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:.7rem; }.editor-actions button,.editor-actions a { border:1px solid var(--n-line); border-radius:5px; background:transparent; color:var(--n-ink); padding:.55rem .75rem; text-decoration:none; font:inherit; cursor:pointer; }.editor-actions button:hover,.editor-actions a:hover { border-color:var(--n-blue); }

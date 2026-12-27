@@ -5,18 +5,18 @@ description: Verified N# SDK artifacts and installation guidance.
 
 ## Current public release
 
-The latest verified release is **N# Development Kit 0.0.7-alpha** for Windows x86-64. It is an alpha release; the installer and portable archive have been published and checked against the release assets. The shipped NSDK, NSC, NSASM, NSLINK, and NSRUN tools are native executables; you do not need Python to use the SDK.
+The latest published release is **N# Development Kit 0.1.0** for Windows x86-64. The portable archive and MSI are available with SHA-256 files. The shipped NSDK, NSC, NSASM, NSLINK, and NSRUN tools are native executables; Python is not needed for the native SDK workflow.
 
-- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip)
-- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip.sha256)
-- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi)
-- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi.sha256)
-- [View the full release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.0.7-alpha)
+- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip)
+- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip.sha256)
+- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi)
+- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi.sha256)
+- [View the v0.1.0 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.0)
 
-Archive SHA-256: `6129914f88f1b67ea67b611e3a253c8493e12dcbcc7503412b72a07f83e50eb1`.
-Installer SHA-256: `272afeff8ed1e382a161d1511cebe5b8f4e37b294ea2bcc0ecac4dbea7119b50`.
+Archive SHA-256: `f43d5f4df0d6b6783a5fc38f2d2ac81525c9644711e415152f4c313a110d9c0d`.
+Installer SHA-256: `db140cc6e38339c2bd42e5811a2b9a43be3de6ade96feab7c044aebcd49190eb`.
 
-Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.0.7-alpha-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
+Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.0-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
 
 ## Installation
 
@@ -32,9 +32,9 @@ nsdk run
 
 See the [NSDK reference](/tools/nsdk/) for project and target details.
 
-The 0.0.7-alpha release assets currently provide the Windows x86-64 SDK. The host compiler has additional output targets, but that does not mean a matching Linux SDK archive is available.
+The public v0.1.0 release provides the Windows x86-64 SDK. **v0.1.1 is prepared in the source repository but has not been published yet**, so its local build artifacts are not download links. See the [v0.1.1 release preparation commit](https://github.com/Tobias30yt/nsharp/commit/ca2e4b5e85c54f58e14fbbff748b9ed99862021c) for its native-only archive status. The host compiler has additional output targets, but that does not mean a matching Linux SDK archive is available.
 
-The build refreshes the release metadata at [`releases.json`](/releases.json). The direct download links above point to the verified 0.0.7-alpha release.
+The build refreshes the release metadata at [`releases.json`](/releases.json). The direct download links above point to the published v0.1.0 release; they will be updated when a newer release is published.
 
 <section aria-live="polite" data-release-feed>
   <p>Checking the latest release metadata…</p>

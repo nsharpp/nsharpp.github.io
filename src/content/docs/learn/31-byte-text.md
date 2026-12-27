@@ -19,7 +19,7 @@ For a byte-oriented parser, make its contract explicit: which encoding is expect
 
 ASCII characters use one byte in UTF-8. Non-ASCII characters can use several. If a parser needs Unicode character boundaries, it must decode UTF-8 and advance by the full sequence length. Advancing by one byte is correct only when the algorithm is deliberately operating on bytes or has proved that the relevant range is ASCII.
 
-The native compiler in 0.0.7-alpha does not yet implement the full string-view feature set. Use this material with the host compiler or wait for native NSC support to be reported by the installed build. The native SDK remains the recommended installed workflow for the rest of the course.
+The native compiler does not yet implement the full string-view feature set. Use this material with the host compiler or wait for native NSC support to be reported by the installed build. The native SDK remains the recommended installed workflow for the rest of the course.
 
 ## Common mistakes
 

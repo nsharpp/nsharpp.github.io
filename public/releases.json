@@ -1,34 +1,36 @@
 {
   "status": "available",
-  "tag": "v0.0.7-alpha",
-  "name": "N# Development Kit 0.0.7-alpha",
-  "url": "https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.0.7-alpha",
+  "tag": "v0.1.0",
+  "name": "N# Development Kit 0.1.0",
+  "url": "https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.0",
   "repository": "Tobias30yt/nsharp-releases",
-  "source": "verified-fallback",
   "assets": [
     {
-      "name": "NSDK-0.0.7-alpha-windows-x86_64.zip",
-      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip",
-      "size": 465587,
-      "digest": "sha256:6129914f88f1b67ea67b611e3a253c8493e12dcbcc7503412b72a07f83e50eb1"
+      "name": "NSDK-0.1.0-windows-x86_64.zip",
+      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip",
+      "size": 525097,
+      "digest": "sha256:f43d5f4df0d6b6783a5fc38f2d2ac81525c9644711e415152f4c313a110d9c0d"
     },
     {
-      "name": "NSDK-0.0.7-alpha-windows-x86_64.zip.sha256",
-      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSDK-0.0.7-alpha-windows-x86_64.zip.sha256",
-      "size": 102,
+      "name": "NSDK-0.1.0-windows-x86_64.zip.sha256",
+      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip.sha256",
+      "size": 96,
       "digest": null
     },
     {
-      "name": "NSharp-Setup-v0.0.7-alpha.msi",
-      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi",
+      "name": "NSharp-Setup-v0.1.0.msi",
+      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi",
       "size": 331776,
-      "digest": "sha256:272afeff8ed1e382a161d1511cebe5b8f4e37b294ea2bcc0ecac4dbea7119b50"
+      "digest": "sha256:db140cc6e38339c2bd42e5811a2b9a43be3de6ade96feab7c044aebcd49190eb"
     },
     {
-      "name": "NSharp-Setup-v0.0.7-alpha.msi.sha256",
-      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.0.7-alpha/NSharp-Setup-v0.0.7-alpha.msi.sha256",
-      "size": 97,
+      "name": "NSharp-Setup-v0.1.0.msi.sha256",
+      "url": "https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi.sha256",
+      "size": 91,
       "digest": null
     }
-  ]
+  ],
+  "checkedAt": "2026-12-27T10:42:05.026Z",
+  "source": "verified-fallback",
+  "reason": "Release lookup failed: fetch failed"
 }

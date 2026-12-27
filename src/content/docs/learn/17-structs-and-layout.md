@@ -36,7 +36,7 @@ class Main (
 
 The `Outer` value includes a byte-sized tag, an `Inner` value, and a 64-bit tail. The compiler's layout includes padding where needed to satisfy alignment. `sizeof[Outer]` reports the total layout size; `alignof[Outer]` reports the type's alignment.
 
-This lesson's aggregate layout is supported by the host compiler. The native compiler has a narrower aggregate feature set in 0.0.7-alpha. Treat layout as compiler-specific until the exact tool reports and documents the required support.
+This lesson's aggregate layout is supported by the host compiler. The native compiler has a narrower aggregate feature set. Treat layout as compiler-specific until the exact tool reports and documents the required support.
 
 ## Layout is an interface concern
 

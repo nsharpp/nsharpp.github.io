@@ -15,7 +15,7 @@ NSDK creates and builds a project. NSC checks and compiles N# source. NSASM asse
 
 ## Self-hosting status
 
-The released 0.0.7-alpha SDK contains native tools; users do not need Python. During SDK creation, the Python-hosted bootstrap compiler seeded Stage 1. Stage 1 then built Stage 2, and later native stages rebuilt the same compiler source. For the checked Windows x64 build, Stage 2, Stage 3, and Stage 4 outputs were byte-identical. This is evidence for repeated self-compilation of this compiler source on that target. It does not show that the full language is implemented, that all compiler inputs behave equivalently, or that other targets are self-hosted.
+The published 0.1.0 SDK provides native tools; users do not need Python for the native workflow. During SDK creation, the Python-hosted bootstrap compiler seeded Stage 1. Stage 1 then built Stage 2, and later native stages rebuilt the same compiler source. For the checked Windows x64 build, Stage 2, Stage 3, and Stage 4 outputs were byte-identical. This is evidence for repeated self-compilation of this compiler source on that target. It does not show that the full language is implemented, that all compiler inputs behave equivalently, or that other targets are self-hosted. The prepared 0.1.1 archive no longer bundles the Python compiler.
 
 The native compiler has grown beyond its earlier source-only package path: the current SDK validates and statically links supported N# and COFF members from `.ill` packages. It still has a narrower language subset than the host compiler, including incomplete string and aggregate support. Check [NSC](/tools/nsc/) and [release status](/reference/release-status/) before relying on a feature.
 

@@ -18,7 +18,7 @@ let operation: fn[i32] -> i32 = &Main.double
 let result: i32 = operation[21]
 ```
 
-This is a syntax sketch, not a runnable example: the host compiler accepts this shape, but its runner currently faults when executing this one-argument indirect-call case. The native self-hosted compiler in 0.0.7-alpha does not support general indirect function calls. Keep both limitations visible and do not infer working runtime support from parsing or compilation alone.
+This is a syntax sketch, not a runnable example: the host compiler accepts this shape, but its runner currently faults when executing this one-argument indirect-call case. The native compiler does not support general indirect function calls. Keep both limitations visible and do not infer working runtime support from parsing or compilation alone.
 
 ## Why the type matters
 

@@ -27,7 +27,7 @@ class Main (
 )
 ```
 
-This is a **host compiler example**. The native self-hosted compiler in 0.0.7-alpha does not yet support the complete string and string-view feature set. Do not copy this example into a native NSDK project until the installed NSC help and capability report say the required operations are supported.
+This is a **host compiler example**. The native compiler still does not support the complete string and string-view feature set. Do not copy this example into a native NSDK project until the installed NSC help and capability report say the required operations are supported.
 
 ## Bytes are not characters
 

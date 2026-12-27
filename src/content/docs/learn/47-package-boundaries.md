@@ -17,6 +17,8 @@ Choose function signatures that are easy for a consumer to use and document. Rec
 
 Dependencies should be explicit and versioned. The native package workflow uses exact-version dependencies, so update the consumer's selection intentionally when a dependency changes. Do not assume a package built for one target or ABI is automatically compatible with another. Check the package and project settings using the installed SDK's help and inspection commands.
 
+The current first-party package list and per-function contracts are in the [standard library catalog](/reference/standard-library/).
+
 Native packages do not compile C source or import C headers in this release. Windows imports are limited to supported x64 COFF short import objects for function-by-name imports. These are separate interoperability limits; an `.ill` file does not erase them.
 
 ## Common mistakes

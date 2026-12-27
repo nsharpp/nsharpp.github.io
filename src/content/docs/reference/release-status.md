@@ -17,6 +17,12 @@ This page separates the released Windows SDK from features available only in the
 
 The source regression suite passed 120 tests. Both WSL execution tests passed; the optional PhobOS comparison was skipped because `PHOBOS_ROOT` was not configured. This evidence is for the source and release checks recorded in the N# repository, not a claim that every possible input is supported.
 
+## Standard-library source catalog
+
+The compiler source tree now contains an optional library catalog at package version **0.1.0**. It adds Base64, bit operations, checksums, integer geometry, Q32.32 fixed-point arithmetic, lexical paths, Windows filesystem/environment/process wrappers, and graphics, alongside the earlier core, text, math, allocator, and collection packages. These are explicit `.ill` packages, not automatic imports or a mandatory runtime. The [standard library catalog](/reference/standard-library/) documents each API and its limits.
+
+Package version is distinct from the version of an installed SDK. Check that the `.ill` files are included with the SDK or build they are using before following a package example. The `0.1.0` package source does not, by itself, change which release archive is linked from the downloads page.
+
 ## Capability boundaries
 
 The native Windows SDK supports raw BIN/freestanding, Windows console, Windows GUI, and Linux ELF64 project targets. Native N# packages (`.ill`) support N# source and AMD64 COFF object members, explicit exports and imports, exact-version dependencies, `#compile.exclude`, and source-scoped `#autoimport`. Native library projects can create `.ill` packages.

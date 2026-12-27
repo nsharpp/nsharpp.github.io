@@ -21,6 +21,8 @@ The native SDK can create an `native-library` project and build `.ill` packages 
 
 The native Windows SDK does not compile C source members or import C headers from packages. Its Windows import-library subset supports x64 function-by-name COFF short import objects, not data imports, ordinal imports, transformed names, or arbitrary static archives. Host compiler package workflows have additional C and object-format options, but those are not interchangeable with native NSDK commands.
 
+For concrete first-party packages, open the [standard library catalog](/reference/standard-library/). It distinguishes portable byte and math routines from Windows-only wrappers and calls out each API's ownership and capacity rules.
+
 ## Design a small library on paper
 
 Before writing an implementation, choose a narrow API. Name one function, write its exact parameter and result types, and decide whether consumers need it. Add only that declaration to the exports file. Then list the package file in the consuming project's `.link` configuration and add an explicit source import. This order makes it easier to spot a missing export or import before a larger build fails.

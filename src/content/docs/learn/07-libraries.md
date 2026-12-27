@@ -13,6 +13,8 @@ An `.ill` package is a ZIP package with a manifest and explicit `.exports` decla
 
 The host compiler and native SDK both support selected `.ill` workflows, but their capabilities differ. The native SDK validates manifests, exports, exact-version dependencies, and imports, then statically links N# source or supported AMD64 COFF object members. It can also create native library packages. Native package builds do not compile C source or import C headers. The host toolchain has additional C interoperability paths, which still depend on object format and ABI compatibility. Check the [NSDK reference](/tools/nsdk/) for the current limits.
 
+The source library catalog now includes optional Base64, checksums, bit operations, fixed-point math, geometry, path helpers, and Windows API wrappers in addition to the foundational packages. See the [standard library catalog](/reference/standard-library/) for their exports, buffer rules, and target requirements. Package files at version 0.1.0 may not be present in an older installed SDK.
+
 Before adding a package, answer three questions: which exact package file is selected, which names does it export, and which of those names does your source import? If any answer is implicit, the project configuration is incomplete.
 
 ## Common mistakes

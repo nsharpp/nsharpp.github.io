@@ -23,7 +23,7 @@ The **0.1.1** native-only archive has been built and locally verified, but it ha
 
 ## Standard-library source catalog
 
-The compiler source tree now contains an optional library catalog at package version **0.1.0**. It adds Base64, bit operations, checksums, integer geometry, Q32.32 fixed-point arithmetic, lexical paths, Windows filesystem/environment/process wrappers, and graphics, alongside the earlier core, text, math, allocator, and collection packages. These are explicit `.ill` packages, not automatic imports or a mandatory runtime. The [standard library catalog](/reference/standard-library/) documents each API and its limits.
+The compiler source tree now contains an optional library catalog at package version **0.1.0**. It adds Base64, bit operations, checksums, integer geometry, Q32.32 fixed-point arithmetic, lexical paths, Windows filesystem/environment/process wrappers, and graphics, alongside the earlier core, text, math, allocator, and collection packages. The graphics package includes a Windows DIB drawing surface, an OpenGL 1.1 fixed-function triangle path, and Vulkan loader/physical-device discovery. The current Vulkan layer does not render. These are explicit `.ill` packages, not automatic imports or a mandatory runtime. The [standard library catalog](/reference/standard-library/) and [graphics course](/learn/52-graphics-apis/) document each API and its limits.
 
 Package version is distinct from the version of an installed SDK. Check that the `.ill` files are included with the SDK or build they are using before following a package example. The `0.1.0` package source does not, by itself, change which release archive is linked from the downloads page.
 

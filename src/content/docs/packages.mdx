@@ -1,0 +1,27 @@
+---
+title: N# package registry
+description: Search packages published through the official N# registry.
+---
+
+import PackageSearch from '../../components/PackageSearch.astro';
+
+# N# package registry
+
+Browse public N# packages registered with the official API. Package files are
+hosted as GitHub Release assets; the registry provides discovery, metadata,
+and verified download redirects.
+
+<PackageSearch />
+
+To submit a library, follow the [package publishing guide](/packages/submit/).
+
+Use the native SDK to search the same registry from Windows:
+
+```powershell
+nsdk search graphics
+nsdk info graphics
+```
+
+Package installation and publishing through NSDK are still in development.
+See the [NSDK registry client status](/tools/nsdk/#registry-client-preview)
+before relying on package manager commands.

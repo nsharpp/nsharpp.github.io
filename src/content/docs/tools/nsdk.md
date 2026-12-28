@@ -21,8 +21,35 @@ Native templates include raw BIN, freestanding, Windows console, Windows GUI, Li
 
 Projects use `nsdk.json`; the native implementation supports single-source direct builds and a capability-gated object pipeline for configured multi-source and assembly builds. Tool discovery can use `NSDK_NSC`, `NSDK_NSASM`, `NSDK_NSLINK`, and `NSDK_NSRUN`. `check`, `build`, `run`, and `clean` operate on the current project. `doctor`, `env`, `targets`, `libraries`, and `inspect` report environment, target, package filename, or project configuration information.
 
+In VS Code, **N#: Create Empty Project (include .ill libraries)** creates an empty starter workspace. Enter package names such as `graphics, math@1.2.0`; matching packages are copied from the installed SDK, and missing ones are downloaded from the registry with HTTPS redirect host checks and SHA-256 verification. The wizard resolves exact-version manifest dependencies, validates each `.ill` with `nsc inspect`, and writes project-local entries to `main.link`. It does not install packages globally.
+
+Package-included projects can be built through the extension's **Build Project** path. A fresh native `nsdk build` smoke test still fails while compiling a minimal included `.ill` package (`nsc: error near byte 1401`); native package builds are not verified yet.
+
 Projects can explicitly select `.ill` packages. The native SDK validates manifests, exports, dependency versions, and imports, then statically links N# source and supported AMD64 COFF members. Native library projects can create `.ill` packages. C-source package members and C-header imports are not supported. Windows import support includes x64 COFF short import objects for function-by-name, function-by-ordinal, and data imports; transformed names and ordinary static archives remain outside the subset. Raw `.res` files must be converted to COFF resource objects first. Linux ELF64 programs require Linux to run; a Windows host cannot execute them directly.
 
 The SDK bundles optional packages including `core`, `memory`, `string`, `math`, `alloc`, `collections`, `bits`, `checksum`, `base64`, `geometry`, `fixed`, `path`, `filesystem`, `environment`, `process`, and `graphics`. Select a package in `project.link`, then import the exported functions used by source. Native NSDK reads selected packages from `project.link`; bare names can resolve from the installed `NSDK/lib`. Windows API packages have additional DLL-import and target requirements; inspect the [standard library catalog](/reference/standard-library/) before choosing one.
+
+## Registry client preview
+
+The native Windows client currently supports registry health checks, package
+search and package details, plus GitHub login, `whoami`, and logout:
+
+```powershell
+nsdk registry health
+nsdk search graphics
+nsdk info graphics
+nsdk info graphics@1.2.0
+nsdk login
+nsdk whoami
+nsdk logout
+```
+
+Login opens the registry authorization page and stores the resulting token
+protected with Windows DPAPI for the current user. Search and details are
+public; `whoami` sends the saved bearer token to the registry over WinHTTP and
+HTTPS. Package installation, dependency resolution, lockfiles, checksum
+verified downloads, publishing, yanking, and alternate registry configuration
+are not implemented yet, so the preview client cannot install a package from
+the public registry.
 
 Use `nsdk <command> --help` from the installed build for current argument details. NSDK checks that tools advertise required `nsdk-tool-v1` capabilities before selecting optional object workflows. It returns 127 if a requested executable cannot start and preserves child exit codes.

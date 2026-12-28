@@ -13,7 +13,7 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     editLink: { baseUrl: 'https://github.com/nsharpp/nsharpp.github.io/edit/main/' },
     sidebar: [
-      { label: 'Overview', items: [{ label: 'Documentation home', link: '/' }, { label: 'Downloads', slug: 'downloads' }, { label: 'Glossary', slug: 'glossary' }, { label: 'Release status', slug: 'reference/release-status' }] },
+      { label: 'Overview', items: [{ label: 'Documentation home', link: '/' }, { label: 'Downloads', slug: 'downloads' }, { label: 'Packages', slug: 'packages' }, { label: 'Publish a package', slug: 'packages/submit' }, { label: 'Glossary', slug: 'glossary' }, { label: 'Release status', slug: 'reference/release-status' }] },
       { label: 'Learn N#', autogenerate: { directory: 'learn' } },
       { label: 'Language reference', autogenerate: { directory: 'reference' } },
       { label: 'Toolchain', autogenerate: { directory: 'tools' } },

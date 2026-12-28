@@ -1,0 +1,135 @@
+---
+title: Publish a package
+description: Build an .ill library, attach it to a GitHub Release, and register it.
+---
+
+# Publish an N# package
+
+Package binaries are published as `.ill` assets on a public GitHub Release. The
+registry verifies repository access, validates the package, records its
+SHA-256, and indexes its metadata. Published package versions are immutable.
+
+The native NSDK does not yet have an `nsdk publish` command. Use the registry
+API steps below after building the package.
+
+## 1. Create and build a library
+
+Start a library project with the native template:
+
+```powershell
+nsdk init terminal-tools --template native-library
+cd terminal-tools
+```
+
+Add N# source files, an exports file, and `library.json`. A minimal manifest
+looks like this:
+
+```json
+{
+  "format": "nsharp-ill-v1",
+  "name": "terminal-tools",
+  "version": "1.0.0",
+  "sources": ["terminal.n"],
+  "exports_file": "terminal.exports",
+  "exports": ["Terminal.clear", "Terminal.write_line"],
+  "dependencies": []
+}
+```
+
+The names and signatures in `terminal.exports` must match the public N#
+functions in the source. Keep package member paths relative, and list every
+dependency with its exact version. Build and validate the resulting package:
+
+```powershell
+nsdk check
+nsdk build
+nsc inspect build/terminal-tools.ill
+```
+
+The build output path follows the `output` entry in `nsdk.json`; adjust the
+last command if your project uses a different output path. Test the `.ill`
+with a consumer project before publishing it.
+
+## 2. Create a GitHub Release
+
+Push the library source to a GitHub repository you can publish releases for.
+Create a release tag matching the manifest version, for example `v1.0.0`, and
+attach the built `.ill` file as a release asset. Keep the release and asset
+public. Do not replace an asset after publishing; publish a new package version
+for changed bytes.
+
+## 3. Authorize with the registry
+
+Open the registry authorization endpoint in a browser and approve GitHub access:
+
+```text
+https://api.tidalwave-dev.de/v1/auth/github/start
+```
+
+The callback issues a one-time registry token. Keep it private; do not paste it
+into source files, documentation, public issues, or release notes. The native
+`nsdk login` flow can start authorization and securely store a returned token,
+but it does not yet expose package publishing.
+
+## 4. Register the release asset
+
+Send the repository, release tag, exact asset filename, and optional registry
+annotations to `POST /v1/packages/publish`. The registry fetches and validates
+the asset itself; callers cannot supply arbitrary download URLs.
+
+For PowerShell, set the token in the current process and submit the package:
+
+```powershell
+$env:NSDK_REGISTRY_TOKEN = Read-Host "Registry token"
+$body = @{
+  repository = "OWNER/REPOSITORY"
+  tag = "v1.0.0"
+  asset = "terminal-tools.ill"
+  annotations = @{
+    description = "Small terminal helpers for N# applications"
+    license = "MIT"
+    keywords = @("terminal", "console")
+    categories = @("utilities")
+    documentation = "https://example.com/terminal-tools"
+    supported_os = @("windows")
+    architectures = @("x86_64")
+    minimum_nsdk = "0.1.2"
+  }
+} | ConvertTo-Json -Depth 5
+
+curl.exe --fail-with-body --silent --show-error `
+  -H "Authorization: Bearer $env:NSDK_REGISTRY_TOKEN" `
+  -H "Content-Type: application/json" `
+  --data-binary $body `
+  https://api.tidalwave-dev.de/v1/packages/publish
+Remove-Item Env:NSDK_REGISTRY_TOKEN
+```
+
+Replace the example owner, repository, version, asset name, license, and
+platform metadata with values matching the release and package. A successful
+response includes the canonical package version and its SHA-256. Keep that
+hash with your release records.
+
+The registry rejects packages it cannot validate, duplicate package versions,
+unauthorized repository ownership, and release assets that exceed its limits.
+Rate limits return HTTP `429` with `Retry-After`; retry after that interval.
+Common failures include `401` for a missing or expired token, `403` for missing
+publish scope or repository access, `409` for an existing version or ownership
+conflict, and `422` for an invalid `.ill` package.
+
+## 5. Verify the listing
+
+After registration, check the package through the public API and docs registry
+page:
+
+```powershell
+curl.exe --fail --silent --show-error `
+  https://api.tidalwave-dev.de/v1/packages/terminal-tools
+```
+
+The package can then be discovered with the public registry search endpoint
+and on the [package registry page](/packages/). Public `nsdk search` and
+`nsdk info` are available in the current native preview. `nsdk install` and
+`nsdk publish` are not implemented yet, so consumers must currently download
+the Release asset and select the local `.ill` file explicitly in their project
+link file.

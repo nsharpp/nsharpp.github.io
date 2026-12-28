@@ -3,7 +3,7 @@ title: NSC compiler
 description: N# compiler commands and supported output paths.
 ---
 
-NSC checks and compiles N# source. The public 0.1.0 SDK ships a native, self-hosted Windows compiler. The prepared but unpublished 0.1.1 archive contains only native executables; the Python host compiler remains in the source checkout for Stage 1 bootstrap and regression workflows, not in that archive. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
+NSC checks and compiles N# source. The public 0.1.2 SDK ships a native, self-hosted Windows compiler. The Python host compiler remains in the source checkout for Stage 1 bootstrap and host-side workflows; it is not included in the portable SDK. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
 
 ## Native compiler commands
 
@@ -17,7 +17,7 @@ It also supports capability reporting, direct PE32+ executable builds and AMD64 
 
 ## Host compiler workflows
 
-The source checkout retains a Python-hosted compiler for bootstrap and host-side workflows. The 0.1.1 installed SDK archive does not ship it. Host builds expose additional targets and package functionality; those commands are not part of the native-only distribution. Common source-checkout commands include:
+The source checkout retains a Python-hosted compiler for bootstrap and host-side workflows. The installed SDK archive does not ship it. Host builds expose additional targets and package functionality; those commands are not part of the native distribution. Common source-checkout commands include:
 
 ```powershell
 py -3 nsc.py check examples/arithmetic/main.n --target x86_64-none --abi nsharp64-v0

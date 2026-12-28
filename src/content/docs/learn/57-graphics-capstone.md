@@ -29,12 +29,12 @@ Start with `examples/vulkan-devices`. Create an instance, get the physical-devic
 
 ## Current graphics boundary
 
-The source package is `graphics.ill` version 0.1.0. It contains CPU framebuffer drawing, a Windows OpenGL 1.1 fixed-function triangle path, and Vulkan loader/physical-device discovery. OpenGL 3.x/4.x shaders and buffers, Vulkan logical devices and rendering, a portable window layer, and a game-engine abstraction are not exposed by this package.
+The `graphics.ill` package is version 0.1.0 and ships with the SDK 0.1.2. It contains CPU framebuffer drawing, a Windows OpenGL 1.1 fixed-function triangle path, OpenGL 4.6 Core and GLSL 4.60 helpers, and Vulkan loader/physical-device discovery. Vulkan logical devices and rendering, a portable window layer, and a game-engine abstraction are not exposed by this package.
 
 Read the [standard library catalog](/reference/standard-library/) for package selection and the [release status](/reference/release-status/) for what is present in a particular SDK build. A package source tree can contain newer work than an older installed SDK.
 
 ## Final questions
 
-1. Which route currently draws using a 3D API? **The OpenGL 1.1 `Graphics3D` route.**
+1. Which routes currently draw using a 3D API? **The OpenGL 1.1 `Graphics3D` and OpenGL 4.6 Core `OpenGL46` routes.**
 2. Which route currently performs adapter discovery but no rendering? **`GraphicsVulkan`.**
 3. What should happen after an initialization succeeds? **Keep the state storage valid, check subsequent calls, and release the acquired resources once.**

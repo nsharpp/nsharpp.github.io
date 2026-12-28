@@ -5,38 +5,40 @@ description: Current public release, verified toolchain capabilities, and known 
 
 # Release and capability status
 
-This page separates the latest published SDK from the newer 0.1.1 source build, whose local artifacts are prepared but not published.
-
 ## Current release
 
-**N# Development Kit 0.1.0** is the latest published SDK for Windows x86-64. It includes a portable archive, SHA-256 file, Windows MSI, and MSI checksum. Native NSDK, NSC, NSASM, NSLINK, and NSRUN are available for the installed workflow; Python is not needed to use those native commands.
+**N# Development Kit 0.1.2** is the latest published SDK for Windows x86-64. The portable ZIP and MSI are available from the [release page](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.2). The native NSDK, NSC, NSASM, NSLINK, and NSRUN tools run without Python after installation.
 
-- [Release notes and all v0.1.0 assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.0)
-- [Download and checksum instructions](/downloads/)
+- [Download the SDK and verify its hashes](/downloads/)
+- [Release assets and notes](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.2)
 - [N# compiler and SDK source](https://github.com/Tobias30yt/nsharp)
 
-The v0.1.0 source changelog records 121 passing tests with 3 skips. That evidence applies to the recorded test suite and targets; it is not a claim that every possible input or platform is supported.
+The v0.1.2 release pipeline passed 122 regression tests with 1 skipped, built a fresh Stage 1–4 self-hosted toolchain, built all 16 bundled `.ill` packages with Stage 4, passed a short OpenGL 4.6 sample runtime check, and produced a reproducible SDK ZIP. The published SDK and workflow-built MSI passed SHA-256 verification. The MSI install, upgrade, and uninstall lifecycle was not run on a clean Windows profile.
 
-## Version 0.1.1 source build
+## Native toolchain and targets
 
-The **0.1.1** native-only archive has been built and locally verified, but it has not been published. It removes Python files and host launchers from the shipped archive. The source checkout still uses Python for Stage 1 bootstrap and host-side tests. See the [v0.1.1 artifact preparation commit](https://github.com/Tobias30yt/nsharp/commit/ca2e4b5e85c54f58e14fbbff748b9ed99862021c) for its recorded local archive details. Until publication, use the v0.1.0 links on the downloads page.
+The native NSDK provides `raw-bin`, `freestanding`, `windows-console`, `windows-gui`, `linux-elf64`, and `native-library` project templates. Linux ELF64 execution was verified under Ubuntu 24.04 on WSL 2. The source-checkout host NSDK additionally supports PhobOS PEX; native NSDK does not advertise that target. See the [tool reference](/tools/nsdk/) for commands and [target reference](/learn/36-targets-and-formats/) for format boundaries.
 
-## Standard-library source catalog
+The portable Windows SDK distribution contains native executables and bundled packages, not Python launchers or modules. Python remains a source-checkout dependency for the Stage 1 bootstrap and host tooling.
 
-The compiler source tree now contains an optional library catalog at package version **0.1.0**. It adds Base64, bit operations, checksums, integer geometry, Q32.32 fixed-point arithmetic, lexical paths, Windows filesystem/environment/process wrappers, and graphics, alongside the earlier core, text, math, allocator, and collection packages. The graphics package includes a Windows DIB drawing surface, an OpenGL 1.1 fixed-function triangle path, and Vulkan loader/physical-device discovery. The current Vulkan layer does not render. These are explicit `.ill` packages, not automatic imports or a mandatory runtime. The [standard library catalog](/reference/standard-library/) and [graphics course](/learn/52-graphics-apis/) document each API and its limits.
+## Optional standard libraries
 
-Package version is distinct from the version of an installed SDK. Check that the `.ill` files are included with the SDK or build they are using before following a package example. The `0.1.0` package source does not, by itself, change which release archive is linked from the downloads page.
+The source catalog contains optional `.ill` packages for core byte operations, memory, strings, math, allocation, collections, bit operations, checksums, Base64, geometry, fixed-point math, filesystem, paths, environment, process control, and graphics. The package files in this release use their own package versions, separate from the SDK version. Projects select packages explicitly and import only the exports they use; libraries are statically linked and are not implicit runtime dependencies. See the [standard-library catalog](/reference/standard-library/).
 
-## Capability boundaries
+The graphics package provides a Windows DIB surface, OpenGL 1.1 compatibility calls, an OpenGL 4.6 Core API with GLSL 4.60 shader compilation and buffer/texture/draw helpers, and Vulkan loader/physical-device discovery. Vulkan logical-device creation, surfaces, swapchains, and rendering are not implemented. See the [graphics course](/learn/52-graphics-apis/).
 
-The native Windows SDK supports raw BIN/freestanding, Windows console, Windows GUI, Linux ELF64, and native-library project templates. Native N# packages (`.ill`) support N# source and AMD64 COFF object members, explicit exports and imports, exact-version dependencies, `#compile.exclude`, and source-scoped `#autoimport`. Native library projects can create `.ill` packages.
+## Native package and linker boundaries
 
-The host Python compiler has additional output and object workflows, including PE32+, PhobOS PEX, ELF64, and host package/C interoperability paths. Do not assume a host command or feature is available in the native Windows tools. Use the help output from the compiler selected by your project.
+Native `.ill` support validates ZIP32 packages, manifests, exports, exact-version dependencies, and listed members. It links selected N# source and supported AMD64 COFF object members. Explicit imports, `#compile.exclude`, and source-scoped `#autoimport` are supported. C-source package compilation, C-header imports, and package-local `.link` payloads are not supported.
 
-Known native package and linker limits include no C-source package compilation, no C-header imports, no transformed import names, and no ordinary static archive members. x64 COFF short import objects support function imports by name or ordinal and data imports through `__imp_` symbols. Windows resource input must be a COFF resource object, such as one produced by `cvtres.exe`; raw `.res` input is not supported. The native compiler still has a narrower language subset than the host implementation, including incomplete string and aggregate support.
+The native GUI linker accepts x64 COFF short import objects for supported function-by-name, function-by-ordinal, and data imports. Windows resource input must be a COFF resource object, such as one created with `cvtres.exe`; raw `.res` input is not supported. Transformed import names, other architectures, and ordinary static archive members are outside the current support set.
 
-There is no UEFI or bootable image target, complete platform ABI, or general-purpose runtime. The native compiler has repeatedly compiled its current source through Windows x64 Stages 2–4 with matching later-stage outputs. That demonstrates repeatable self-compilation for this compiler source and target; it does not demonstrate full language completeness or equivalence for all inputs. See the [performance notes](/reference/performance/) for a scoped native N# versus CPython microbenchmark.
+## General language and platform boundaries
 
-## Website
+N# implements a language subset, not the full Alpha Draft. Native NSC and the host Python compiler do not expose identical features. `nsharp64-v0` is a limited N# calling convention, not a complete platform ABI. There is no UEFI or bootable image target, non-x64 target, package registry/lockfile, or complete runtime. `nsrun` executes trusted native code and is not a sandbox.
 
-This documentation is maintained separately from the compiler in [nsharpp/nsharpp.github.io](https://github.com/nsharpp/nsharpp.github.io) and deployed with GitHub Actions to [nsharpp.github.io](https://nsharpp.github.io/).
+The source repository's repeatable Stage 2–4 compiler outputs demonstrate self-compilation for the checked Windows x64 compiler source. They do not prove language completeness or equivalence for all inputs and targets.
+
+## Website source
+
+This documentation is maintained in the separate [nsharpp.github.io repository](https://github.com/nsharpp/nsharpp.github.io) and deployed to [nsharpp.github.io](https://nsharpp.github.io/) by GitHub Actions.

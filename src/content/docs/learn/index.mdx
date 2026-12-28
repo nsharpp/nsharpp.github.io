@@ -5,11 +5,11 @@ description: A practical, example-led path through the N# language and SDK.
 
 # Learn N#
 
-This course follows the **native, self-hosted Windows SDK** in the published N# 0.1.0 release. Python is not needed for the native SDK workflow. The prepared 0.1.1 archive is native-only but has not been published yet. During website builds, tagged examples are checked with the source checkout's host compiler; the course calls out where host and native capabilities differ.
+This course follows the **native, self-hosted Windows SDK** in the published N# 0.1.2 release. Python is not needed for the installed SDK workflow. During website builds, tagged examples are checked with the source checkout's host compiler; lessons call out where host and native capabilities differ.
 
 ## Before you start
 
-For the hands-on Windows path, install the [published N# 0.1.0 SDK](/downloads/). The first lesson uses PowerShell and the `windows-console` project template. No prior N# experience is needed; basic command-line use helps. If you only want to read, follow the lessons without installing anything.
+For the hands-on Windows path, install the [published N# 0.1.2 SDK](/downloads/). The first lesson uses PowerShell and the `windows-console` project template. No prior N# experience is needed; basic command-line use helps. If you only want to read, follow the lessons without installing anything.
 
 ## Course path
 
@@ -73,11 +73,12 @@ For the hands-on Windows path, install the [published N# 0.1.0 SDK](/downloads/)
 
 ## Graphics course: Windows drawing, OpenGL, and Vulkan
 
-52. [Graphics APIs and project setup](/learn/52-graphics-apis/) — compare the N# drawing surface, OpenGL 1.1, and the current Vulkan discovery layer.
+52. [Graphics APIs and project setup](/learn/52-graphics-apis/) — compare the N# drawing surface, OpenGL 1.1, OpenGL 4.6 Core, and the current Vulkan discovery layer.
 53. [Windows windows and a CPU framebuffer](/learn/53-windows-framebuffer/) — open a window, draw clipped rectangles, poll keys, and present pixels.
 54. [OpenGL 1.1: context and first triangle](/learn/54-opengl-first-triangle/) — create a Windows OpenGL context and render with the fixed-function API.
 55. [OpenGL matrices and driver information](/learn/55-opengl-matrices/) — set projection/model-view matrices and inspect the active renderer.
 56. [Vulkan: loader and physical devices](/learn/56-vulkan-device-discovery/) — load Vulkan dynamically, create an instance, and enumerate physical devices.
 57. [Graphics capstone and current API limits](/learn/57-graphics-capstone/) — organize cleanup and turn a triangle or device probe into a portable project boundary.
+58. [OpenGL 4.6 Core and GLSL 4.60](/learn/58-opengl46-core/) — compile shaders at runtime, bind a vertex array, upload matrices, and draw a rotating cube with the native NSDK.
 
 Keep the [language reference](/reference/language/) nearby for syntax, and check the [release status](/reference/release-status/) when host and native behavior differ.

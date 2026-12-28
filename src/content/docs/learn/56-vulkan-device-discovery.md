@@ -23,7 +23,7 @@ After creation:
 
 ## Build and run the device probe
 
-The `examples/vulkan-devices` project is a Windows console app. Build it from that project directory with the native NSDK from the 0.1.1 source build:
+The `examples/vulkan-devices` project is a Windows console app. Build it from that project directory with the native NSDK from the published 0.1.2 SDK:
 
 ```powershell
 nsdk build

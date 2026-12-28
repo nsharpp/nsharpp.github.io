@@ -6,9 +6,10 @@ description: Searchable definitions for N# and its toolchain.
 <dl>
   <dt><code>.ill</code></dt><dd>A versioned ZIP-based N# library package format. Native NSDK validates selected packages, checks exports and dependencies, and statically links supported N# source and AMD64 COFF members.</dd>
   <dt>ABI</dt><dd>The calling and data exchange rules used by compiled functions. <code>nsharp64-v0</code> is N#'s limited internal scalar convention, not a complete platform ABI.</dd>
-  <dt>Bootstrap compiler</dt><dd>The Python-hosted compiler used at SDK build time to seed the first native compiler stage. Users of the native SDK workflow do not need Python; the prepared 0.1.1 distribution does not include Python files.</dd>
+  <dt>Bootstrap compiler</dt><dd>The Python-hosted compiler used at SDK build time to seed the first native compiler stage. Users of the installed 0.1.2 SDK workflow do not need Python; the portable distribution does not include Python files.</dd>
+  <dt>Graphics package</dt><dd>The optional Windows <code>graphics.ill</code> package. It includes a DIB surface, OpenGL 1.1 rendering, OpenGL 4.6 Core helpers, and Vulkan device discovery; Vulkan rendering is not implemented.</dd>
   <dt>NSASM</dt><dd>The native assembler tool in the N# toolchain.</dd>
-  <dt>NSC</dt><dd>The N# compiler. The published 0.1.0 Windows SDK ships native self-hosted tools. The prepared, unpublished 0.1.1 archive is native-only; the source checkout retains the Python host compiler for bootstrap and regression workflows.</dd>
+  <dt>NSC</dt><dd>The N# compiler. The published 0.1.2 Windows SDK ships native self-hosted tools; the source checkout retains the Python host compiler for bootstrap and host-side workflows.</dd>
   <dt>NSDK</dt><dd>The N# Development Kit project and build tool.</dd>
   <dt>NSLINK</dt><dd>The native linker for supported object and executable workflows.</dd>
   <dt>NSRUN</dt><dd>A runner for trusted flat native images. It is not a sandbox.</dd>

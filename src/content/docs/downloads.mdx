@@ -5,18 +5,18 @@ description: Verified N# SDK artifacts and installation guidance.
 
 ## Current public release
 
-The latest published release is **N# Development Kit 0.1.0** for Windows x86-64. The portable archive and MSI are available with SHA-256 files. The shipped NSDK, NSC, NSASM, NSLINK, and NSRUN tools are native executables; Python is not needed for the native SDK workflow.
+The latest published release is **N# Development Kit 0.1.2** for Windows x86-64. The portable archive and MSI are available with SHA-256 files. The shipped NSDK, NSC, NSASM, NSLINK, and NSRUN tools are native executables; Python is not needed for the installed SDK workflow.
 
-- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip)
-- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSDK-0.1.0-windows-x86_64.zip.sha256)
-- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi)
-- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.0/NSharp-Setup-v0.1.0.msi.sha256)
-- [View the v0.1.0 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.0)
+- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.2/NSDK-0.1.2-windows-x86_64.zip)
+- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.2/NSDK-0.1.2-windows-x86_64.zip.sha256)
+- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.2/NSharp-Setup-v0.1.2.msi)
+- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.2/NSharp-Setup-v0.1.2.msi.sha256)
+- [View the v0.1.2 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.2)
 
-Archive SHA-256: `f43d5f4df0d6b6783a5fc38f2d2ac81525c9644711e415152f4c313a110d9c0d`.
-Installer SHA-256: `db140cc6e38339c2bd42e5811a2b9a43be3de6ade96feab7c044aebcd49190eb`.
+Archive: 537,321 bytes; SHA-256: `4d2868a133fb4ad9078c57e85f037c6e227ad3ea4da6f21de6840978dad3eb4e`.
+Installer: 331,776 bytes; SHA-256: `91bd948af9ac7816b2d1686299b6c50a78caed579ad97c74a5e554eeb3d27c99`.
 
-Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.0-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
+Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.2-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
 
 ## Installation
 
@@ -32,9 +32,9 @@ nsdk run
 
 See the [NSDK reference](/tools/nsdk/) for project and target details.
 
-The public v0.1.0 release provides the Windows x86-64 SDK. **v0.1.1 is prepared in the source repository but has not been published yet**, so its local build artifacts are not download links. See the [v0.1.1 release preparation commit](https://github.com/Tobias30yt/nsharp/commit/ca2e4b5e85c54f58e14fbbff748b9ed99862021c) for its native-only archive status. The host compiler has additional output targets, but that does not mean a matching Linux SDK archive is available.
+The v0.1.2 SDK is the published Windows x86-64 distribution. Its native NSDK supports raw BIN/freestanding, Windows console, Windows GUI, Linux ELF64, and native-library projects. Linux ELF64 output was executed under WSL 2; a separate Linux SDK archive is not published. See [release and capability status](/reference/release-status/) for verified features and current boundaries.
 
-The build refreshes the release metadata at [`releases.json`](/releases.json). The direct download links above point to the published v0.1.0 release; they will be updated when a newer release is published.
+The build refreshes the release metadata at [`releases.json`](/releases.json). The direct links above point to v0.1.2; the release feed checks GitHub for newer published versions when the website is built.
 
 <section aria-live="polite" data-release-feed>
   <p>Checking the latest release metadata…</p>

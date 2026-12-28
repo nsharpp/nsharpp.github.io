@@ -11,7 +11,7 @@ description: Pick an N# library package by its API, storage model, and platform 
 
 ## Choose the smallest package that fits
 
-N# does not import a standard library automatically. The 0.1.0 source catalog contains packages for low-level bytes, text, arithmetic, allocation, collections, encoding, checksums, geometry, fixed-point values, paths, and Windows APIs. Read the [full library catalog](/reference/standard-library/) for exported names and exact contracts.
+N# does not import a standard library automatically. The 0.1.2 SDK bundles optional packages for low-level bytes, text, arithmetic, allocation, collections, encoding, checksums, geometry, fixed-point values, paths, Windows APIs, and graphics. The package version is 0.1.0, separate from the SDK version. Read the [full library catalog](/reference/standard-library/) for exported names and exact contracts.
 
 For byte operations, start with `Core` or the smaller `Memory` API. For bounded text, use `String`; its byte-oriented functions need lengths except `String.length`, which expects NUL termination. For numeric algorithms use `Math`, or `Fixed` when a Q32.32 fixed-point representation fits the problem. `Collections` provides selected `u64` structures backed by storage you supply. `Alloc` offers a caller-buffer bump allocator; it does not create an operating-system heap.
 
@@ -23,7 +23,7 @@ For common data tasks, `Base64` encodes and decodes canonical standard-alphabet 
 
 Keep the `.ill` file inside the project, add its relative path to `project.link`, then import a public symbol in the source file. Do not copy the whole library into a project without checking its platform and storage requirements. For the native NSDK source build, the package selection test confirms a source-only `.ill` can be selected from `project.link` and called by a consumer.
 
-The source tree catalog is version 0.1.0. An older installed SDK may not include these package files. Check the package files and the installed build's help before using the examples.
+The SDK package files are version 0.1.0. An older installed SDK may not include these files. Check that the selected package is present and consult the installed build's help before using the examples.
 
 ## Common mistakes
 

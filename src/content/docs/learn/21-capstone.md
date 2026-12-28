@@ -5,7 +5,7 @@ description: Put the native SDK workflow, project structure, and language basics
 
 ## Objectives
 
-- Create a new project with the published native 0.1.0 SDK.
+- Create a new project with the published native 0.1.2 SDK.
 - Check, build, and run it without Python.
 - Explain the role of its source, project configuration, and link file.
 
@@ -32,7 +32,7 @@ Confirm that the program prints `Hello World!`. Then inspect the project:
 3. Open `project.link`. Confirm that it does not select a package for this template.
 4. Run `nsdk check` again after any source edit, then run `nsdk build` and `nsdk run`.
 
-The SDK commands are native executables in 0.1.0. Python is not part of this project workflow. The Python-hosted compiler may be useful for separate host-only targets, but it is not needed to complete this capstone.
+The SDK commands are native executables in 0.1.2. Python is not part of this installed project workflow. The Python-hosted compiler may be useful for separate host-only targets, but it is not needed to complete this capstone.
 
 ## Extension challenges
 
@@ -45,7 +45,7 @@ After each change, keep a simple evidence log: command, result, and one sentence
 
 ## Completion checklist
 
-- `nsdk version` reports the installed 0.1.0 SDK.
+- `nsdk version` reports the installed 0.1.2 SDK.
 - `nsdk check` succeeds.
 - `nsdk build` creates the configured PE output.
 - `nsdk run` prints the expected greeting.

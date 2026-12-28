@@ -38,4 +38,4 @@ This is a small local microbenchmark, not a general language ranking. It measure
 
 Results can change with CPU, operating system, compiler/runtime version, power settings, and background load. This loop does not predict performance for I/O, allocation, graphics, or other algorithms. The C and C++ results are useful optimized-native baselines; the current N# code generator does not yet match them on this loop.
 
-The measured SDK is a **local 0.1.1 build**. Version 0.1.1 is prepared but not published; the [release preparation commit](https://github.com/Tobias30yt/nsharp/commit/ca2e4b5e85c54f58e14fbbff748b9ed99862021c) records the native-only archive. The latest published SDK remains the v0.1.0 release linked from [Downloads](/downloads/).
+The measured compiler was a **local SDK 0.1.1 build**. SDK 0.1.2 was published later; this benchmark has not been rerun against that release. Treat the table as evidence for the recorded 0.1.1 build and workload, not as a current-release performance certification. Get the current SDK from [Downloads](/downloads/).

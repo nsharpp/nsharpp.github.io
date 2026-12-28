@@ -28,7 +28,7 @@ Prepare a short handoff with the source revision, N# SDK version, selected targe
 
 ## Exercise
 
-What evidence would you give a reviewer to support the claim: “This small project builds and runs with the N# 0.1.0 Windows console SDK”?
+What evidence would you give a reviewer to support the claim: “This small project builds and runs with the N# 0.1.2 Windows console SDK”?
 
 <details>
 <summary>Show solution</summary>

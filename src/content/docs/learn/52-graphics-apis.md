@@ -5,6 +5,12 @@ description: Choose between N#'s Windows pixel surface, OpenGL 1.1, OpenGL 4.6 C
 
 # Graphics APIs and project setup
 
+## Objectives
+
+- Distinguish the DIB framebuffer, OpenGL 1.1, OpenGL 4.6 Core, and Vulkan discovery routes.
+- Choose the API whose capabilities match a small graphics task.
+- State which graphics functions are optional and which Vulkan parts are missing.
+
 This course follows the graphics code currently present in the N# source tree. It covers four routes: a Windows pixel surface, a small OpenGL 1.1 renderer, an OpenGL 4.6 Core renderer with GLSL 4.60, and Vulkan loader/physical-device queries. These are separate APIs with separate project needs.
 
 ## Three levels of graphics work
@@ -30,7 +36,13 @@ The examples are Windows x86-64 projects. The OpenGL 4.6 cube builds with a fres
 - Start with the OpenGL triangle if you want to understand a rendering context and frame presentation; continue to the OpenGL 4.6 lesson for shaders and core-profile state.
 - Start with the Vulkan probe if your goal is to list graphics adapters without creating a rendering surface.
 
-Do not treat the three routes as interchangeable. OpenGL and Vulkan differ in their setup and command models, and this N# package exposes a much smaller API than either full graphics standard.
+Do not treat the four routes as interchangeable. OpenGL and Vulkan differ in their setup and command models, and this N# package exposes a much smaller API than either full graphics standard.
+
+## Common mistakes
+
+- Treating Vulkan device discovery as rendering support.
+- Assuming linking `graphics.ill` creates a window or initializes a graphics API.
+- Assuming Windows will select a particular GPU without checking the active driver strings.
 
 ## Exercise
 
@@ -43,7 +55,7 @@ For each task, choose a route: (a) draw a solid rectangle into a CPU-visible pix
 
 </details>
 
-## Quick check
+## Quick quiz
 
 1. Which route currently creates an OpenGL context? **`Graphics3D`.**
 2. Does the current Vulkan layer render a triangle? **No. It discovers devices only.**

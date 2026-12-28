@@ -5,6 +5,12 @@ description: Load caller-owned column-major OpenGL matrices and inspect the curr
 
 # OpenGL matrices and driver information
 
+## Objectives
+
+- Distinguish projection from model-view state.
+- Pass sixteen valid column-major double bit patterns in caller-owned storage.
+- Read driver strings without making assumptions about adapter selection.
+
 The N# OpenGL wrapper uses OpenGL's fixed-function matrix state. The API accepts a pointer to sixteen column-major IEEE-754 double values. Matrix data belongs to the caller and must remain readable for the duration of `load_matrix`.
 
 ## Projection and model-view state
@@ -19,7 +25,13 @@ After context creation, `Graphics3D.vendor` and `Graphics3D.renderer` return Ope
 
 Windows chooses the OpenGL implementation for the context. A machine may have multiple adapters, remote desktop may change the selected implementation, and a driver may expose a software renderer. Read the actual strings when diagnosing a machine instead of assuming that a specific GPU is active.
 
-## Matrix exercise
+## Common mistakes
+
+- Passing sixteen values in row-major order when the API expects column-major order.
+- Passing uninitialized matrix storage or freeing it before the OpenGL call reads it.
+- Treating the `hardware_renderer` name check as a performance benchmark.
+
+## Exercise
 
 Why would the triangle move off screen if a projection matrix contains invalid or uninitialized bytes?
 
@@ -30,7 +42,7 @@ OpenGL reads all sixteen doubles from the supplied pointer. Invalid storage can 
 
 </details>
 
-## Quick check
+## Quick quiz
 
 1. How many double values does `load_matrix` read? **Sixteen.**
 2. Which mode is projection? **`0x1701`.**

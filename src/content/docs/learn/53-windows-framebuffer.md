@@ -5,6 +5,12 @@ description: Create a Windows drawing surface and present clipped rectangles fro
 
 # Windows windows and a CPU framebuffer
 
+## Objectives
+
+- Describe the DIB context and its caller-owned lifetime.
+- Pack dimensions and color in the format expected by `Graphics.fill_rect`.
+- Keep the frame loop and window cleanup explicit.
+
 `GraphicsWindow` opens a Win32 window backed by a 32-bit DIB section. `Graphics.fill_rect` writes directly into that pixel memory. This route does not use OpenGL or Vulkan; it is a useful first step because the application can see where each pixel is stored.
 
 ## The surface contract
@@ -37,6 +43,12 @@ The DIB uses 32-bit pixels. The current helper does not expose a resize callback
 
 Use this route for simple pixel graphics and small exercises. Move to `Graphics3D` when the goal is to exercise an OpenGL rendering context and draw 3D primitives. The framebuffer route does not become an OpenGL context just because its output is shown in a window.
 
+## Common mistakes
+
+- Passing a non-NUL-terminated title string.
+- Reversing the packed width/height order or using a color outside `0x00RRGGBB`.
+- Continuing to write through the context after `GraphicsWindow.close`.
+
 ## Exercise
 
 Design a loop that fills the upper-left 80-by-40 region in green, changes a position when a key is held, and closes cleanly. What must happen if the first `present` call returns false?
@@ -48,7 +60,7 @@ Pack dimensions as `(80 as u64) << 32 | 40`, pass `0x0000ff00` for green, update
 
 </details>
 
-## Quick check
+## Quick quiz
 
 1. Does `fill_rect` allocate a new bitmap for each call? **No. It writes into the context's existing DIB pixels.**
 2. What is the color format? **Opaque `0x00RRGGBB`.**

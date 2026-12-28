@@ -5,6 +5,12 @@ description: Load the Vulkan runtime only when requested, create an instance, an
 
 # Vulkan: loader and physical devices
 
+## Objectives
+
+- Explain when the Vulkan DLL is loaded and how the wrapper finds entry points.
+- Keep instance state, handle buffers, and properties storage caller-owned.
+- Distinguish physical-device discovery from a complete renderer.
+
 The current N# Vulkan wrapper is an early Windows discovery layer. It loads `vulkan-1.dll` dynamically when called, finds the required Vulkan entry points, creates a Vulkan instance, and queries physical devices. It does not put a Vulkan DLL dependency in the executable's static import table, so a program that never calls this wrapper does not load Vulkan through this package path.
 
 ## Caller-owned state and buffers
@@ -35,6 +41,13 @@ Run the generated executable on a Windows machine with a Vulkan loader installed
 
 Physical-device discovery is not a renderer. The current package does not create a logical device or queues, inspect queue-family capabilities, create a window surface or swapchain, allocate GPU memory, load shaders, record command buffers, or submit rendering work. Those are later Vulkan topics and require additional APIs and carefully versioned structure layouts.
 
+## Common mistakes
+
+- Treating a successful instance creation as proof that a rendering device or swapchain exists.
+- Passing a handle capacity larger than the actual writable buffer.
+- Forgetting to destroy the instance and unload the DLL after successful setup.
+- Confusing `0xffffffff` (error) with a successful zero-device result.
+
 ## Exercise
 
 Why should a device-enumeration program call `destroy_instance` even when it only queries a device name?
@@ -46,7 +59,7 @@ The instance owns Vulkan-side state, and the wrapper also holds the dynamically 
 
 </details>
 
-## Quick check
+## Quick quiz
 
 1. Does linking the graphics package alone load `vulkan-1.dll`? **No. The wrapper loads it when `create_instance` is called.**
 2. Does the current sample create a swapchain? **No.**

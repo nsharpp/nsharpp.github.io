@@ -5,6 +5,12 @@ description: Plan a small N# graphics project and keep resource cleanup and plat
 
 # Graphics capstone and current API limits
 
+## Objectives
+
+- Choose one graphics route and keep its setup and cleanup visible.
+- Size caller-owned buffers from each API's documented contract.
+- Describe the current boundary between OpenGL rendering and Vulkan discovery.
+
 Build one small project using a single graphics route. Keep setup, per-frame work, error handling, and cleanup visible in the project structure. The package is Windows-specific and currently provides a narrow set of entry points rather than a cross-platform engine.
 
 ## Capstone A: pixel drawing
@@ -33,7 +39,18 @@ The `graphics.ill` package is version 0.1.0 and ships with the SDK 0.1.2. It con
 
 Read the [standard library catalog](/reference/standard-library/) for package selection and the [release status](/reference/release-status/) for what is present in a particular SDK build. A package source tree can contain newer work than an older installed SDK.
 
-## Final questions
+## Common mistakes
+
+- Combining different graphics APIs into one loop without tracking which context is current.
+- Using a buffer smaller than the API's documented minimum size.
+- Forgetting to release a successfully created window, context, or Vulkan instance.
+- Describing the Vulkan discovery wrapper as a renderer.
+
+## Exercise
+
+Choose one capstone route and write a short project plan with setup, per-frame or query work, failure handling, buffer ownership, and one cleanup path. State exactly what the route cannot do yet.
+
+## Quick quiz
 
 1. Which routes currently draw using a 3D API? **The OpenGL 1.1 `Graphics3D` and OpenGL 4.6 Core `OpenGL46` routes.**
 2. Which route currently performs adapter discovery but no rendering? **`GraphicsVulkan`.**

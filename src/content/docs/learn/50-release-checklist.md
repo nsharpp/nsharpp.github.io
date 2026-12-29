@@ -33,7 +33,7 @@ Write a one-sentence release claim for a Windows console project that passed che
 <details>
 <summary>Show solution</summary>
 
-“This source revision was checked, built, and run as a Windows console project with N# SDK 0.1.2; Linux behavior has not been tested.” Include the exact commands and observed output in the surrounding release notes.
+“This source revision was checked, built, and run as a Windows console project with N# SDK 0.1.3; Linux behavior has not been tested.” Include the exact commands and observed output in the surrounding release notes.
 
 </details>
 

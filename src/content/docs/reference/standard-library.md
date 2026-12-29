@@ -7,7 +7,7 @@ description: Optional N# packages, exported APIs, platform requirements, and cur
 
 N# has no automatic imports or required runtime. Each library is an optional `.ill` package. Select the package in the project's `project.link`, then import the public functions used by the source. These packages use caller-provided buffers and storage unless a function explicitly says otherwise; the libraries do not silently allocate a heap.
 
-This catalog describes the **0.1.0 library packages** bundled with N# Development Kit **0.1.2**. Package version and SDK version are separate. Check that the matching `.ill` file is present in the SDK or obtain/build it from the [library source directory](https://github.com/Tobias30yt/nsharp/tree/main/lib) before using it. Host compiler, native NSDK, and target-specific capabilities are not interchangeable.
+This catalog describes the **0.1.0 library packages** bundled with N# Development Kit **0.1.3**. Package version and SDK version are separate. Check that the matching `.ill` file is present in the SDK or obtain/build it from the [library source directory](https://github.com/Tobias30yt/nsharp/tree/main/lib) before using it. Host compiler, native NSDK, and target-specific capabilities are not interchangeable.
 
 ## Use a package
 
@@ -56,7 +56,7 @@ These wrappers call Win32 directly and are Windows-only. They use the documented
 | `process.ill` | `Process.start`, handle/id accessors, wait, exit-code, close | Uses `CreateProcessA`, starts the named program without a shell, and expects writable command-line storage plus aligned 104-byte `STARTUPINFOA` and 24-byte `PROCESS_INFORMATION` buffers. Close returned handles. |
 | `graphics.ill` | `Graphics.fill_rect`; `GraphicsWindow.open`, `key_down`, `present`, `close`; `Graphics3D` OpenGL 1.1 context, frame, matrix, and triangle calls; `OpenGL46` Core context, shader/program logs, VAOs, buffers, textures, uniforms, viewport, and drawing; `GraphicsVulkan` instance and physical-device discovery | Windows-only package. The 2D surface uses a 32-bit DIB; `fill_rect` clips to the surface and uses opaque `0x00RRGGBB`, with width in the high and height in the low 32 bits of `dimensions`. `Graphics3D` wraps OpenGL 1.1 fixed-function rendering through WGL. `OpenGL46` requires a driver exposing OpenGL 4.6 Core and compiles NUL-terminated GLSL source at runtime. `GraphicsVulkan` dynamically loads the Vulkan loader and currently stops at instance and physical-device discovery; it does not create a rendering device or draw. Keep caller-owned context/state buffers alive and release successful contexts/instances. |
 
-Native and host package linking support selected N# source and supported COFF members, but they do not compile C-source package members or import C headers. Review [release status](/reference/release-status/) for the current DLL-import and target limits. The v0.1.2 release built every bundled `.ill` package with the self-hosted Stage 4 NSDK; the OpenGL 4.6 sample also built with Stage 4 and passed a short runtime check on the release host.
+Native and host package linking support selected N# source and supported COFF members, but they do not compile C-source package members or import C headers. Review [release status](/reference/release-status/) for the current DLL-import and target limits. The v0.1.3 release built every bundled `.ill` package with the self-hosted Stage 4 NSDK; the OpenGL 4.6 sample also built with Stage 4 and passed a short runtime check on the release host.
 
 ## Verified behavior and limits
 

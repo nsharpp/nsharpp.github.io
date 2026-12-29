@@ -7,13 +7,18 @@ description: Current public release, verified toolchain capabilities, and known 
 
 ## Current release
 
-**N# Development Kit 0.1.2** is the latest published SDK for Windows x86-64. The portable ZIP and MSI are available from the [release page](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.2). The native NSDK, NSC, NSASM, NSLINK, and NSRUN tools run without Python after installation.
+**N# Development Kit 0.1.3** is the latest published SDK for Windows x86-64. The portable ZIP and corrected MSI are available from the [release page](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.3). The native NSDK, NSC, NSASM, NSLINK, and NSRUN tools do not require Python after installation.
 
 - [Download the SDK and verify its hashes](/downloads/)
-- [Release assets and notes](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.2)
+- [Release assets and notes](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.3)
 - [N# compiler and SDK source](https://github.com/Tobias30yt/nsharp)
+- [Public benchmark results and reproducible benchmark sources](/reference/performance/)
 
-The v0.1.2 release pipeline passed 122 regression tests with 1 skipped, built a fresh Stage 1–4 self-hosted toolchain, built all 16 bundled `.ill` packages with Stage 4, passed a short OpenGL 4.6 sample runtime check, and produced a reproducible SDK ZIP. The published SDK and workflow-built MSI passed SHA-256 verification. The MSI install, upgrade, and uninstall lifecycle was not run on a clean Windows profile.
+The v0.1.3 release pipeline passed 125 regression tests with 9 skipped, built a fresh Stage 1–4 self-hosted toolchain, built all 16 bundled `.ill` packages with Stage 4, built the OpenGL 4.6 sample, and produced a reproducible SDK ZIP. The initial MSI used a stale installer source that expected `nsdk.py`; that source was replaced with the native NSDK bootstrap and the MSI asset was rebuilt. The corrected MSI installed successfully and reported NSDK 0.1.3. Upgrade and uninstall lifecycle checks remain unverified.
+
+One Windows test host's Microsoft Defender quarantined `nsc.exe` and `nsrun.exe` after installation. On that host `nsdk version` still worked, but native builds could not run after the compiler was removed. This is a host-specific antivirus finding; it is not represented as a benchmark result. Check Defender Protection History if these files disappear and use the security vendor's false-positive reporting process.
+
+NSDK 0.1.3 adds the authenticated `nsdk publish OWNER/REPO TAG ASSET` command. It registers a `.ill` asset from an existing public GitHub Release; it does not upload package binaries. `nsdk login` uses a registry token separate from GitHub CLI authentication. The registry client still does not install packages or resolve registry dependencies.
 
 ## Native toolchain and targets
 

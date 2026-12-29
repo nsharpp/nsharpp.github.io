@@ -17,7 +17,7 @@ Use a verification ladder. First check source and project configuration. Then bu
 
 Evidence has boundaries. A successful compile shows that the compiler accepted the inputs. A passing test shows the tested behavior for that case. A successful local launch does not prove that every target works. A bootstrap stage that reproduces another stage is evidence about that chain, not proof that the compiler implements every language feature.
 
-Prefer one precise claim per piece of evidence. For example: “This commit built the Windows console template with SDK 0.1.2 and its smoke test exited with code zero.” That statement is easier to assess than “the toolchain works.”
+Prefer one precise claim per piece of evidence. For example: “This commit built the Windows console template with SDK 0.1.3 and its smoke test exited with code zero.” That statement is easier to assess than “the toolchain works.”
 
 ## Common mistakes
 

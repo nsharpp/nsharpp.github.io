@@ -3,7 +3,7 @@ title: NSDK development kit
 description: Native project management and build workflows.
 ---
 
-NSDK creates and builds projects using native N# tools. The public 0.1.2 Windows SDK includes the self-hosted native NSDK and does not need Python for installed project workflows. The verified native CLI reports `version`, `help`, `init`, `check`, `build`, `run`, `clean`, `doctor`, `env`, `targets`, `libraries`, `inspect`, and `test`.
+NSDK creates and builds projects using native N# tools. The public 0.1.3 Windows SDK includes the native NSDK and does not need Python for installed project workflows. The verified native CLI reports `version`, `help`, `init`, `check`, `build`, `run`, `clean`, `doctor`, `env`, `targets`, `libraries`, `inspect`, and `test`, plus registry search, package details, login, `whoami`, logout, and publish.
 
 ## Quick start
 
@@ -42,14 +42,16 @@ nsdk info graphics@1.2.0
 nsdk login
 nsdk whoami
 nsdk logout
+nsdk publish OWNER/REPO v1.2.3 library.ill
 ```
 
 Login opens the registry authorization page and stores the resulting token
-protected with Windows DPAPI for the current user. Search and details are
-public; `whoami` sends the saved bearer token to the registry over WinHTTP and
-HTTPS. Package installation, dependency resolution, lockfiles, checksum
-verified downloads, publishing, yanking, and alternate registry configuration
-are not implemented yet, so the preview client cannot install a package from
-the public registry.
+protected with Windows DPAPI for the current user. This registry token is
+separate from GitHub CLI authentication. Search and details are public;
+`whoami` and `publish` send the saved bearer token over HTTPS. `publish`
+registers an `.ill` file already attached to a public GitHub Release by
+repository, tag, and asset filename. It does not upload package binaries.
+Package installation, dependency resolution, lockfiles, and alternate registry
+configuration are not implemented in the native CLI yet.
 
 Use `nsdk <command> --help` from the installed build for current argument details. NSDK checks that tools advertise required `nsdk-tool-v1` capabilities before selecting optional object workflows. It returns 127 if a requested executable cannot start and preserves child exit codes.

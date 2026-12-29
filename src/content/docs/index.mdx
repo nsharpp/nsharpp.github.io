@@ -13,7 +13,7 @@ hero:
       variant: secondary
 ---
 
-N# is experimental, actively developed systems language software. The published 0.1.2 Windows SDK ships native, self-hosted tools; Python is not needed for the installed workflow. Python remains in the source checkout for Stage 1 bootstrapping and host-side tools.
+N# is experimental, actively developed systems language software. The published 0.1.3 Windows SDK ships native tools; installed commands do not start Python. Python remains in the source checkout for Stage 1 bootstrapping and host-side tools.
 
 ## First native program
 
@@ -32,7 +32,7 @@ This program returns `42` when built as a raw BIN. Raw BIN has no console output
 
 ## Install from the current release
 
-The latest public release is **0.1.2** for Windows x86-64. Start with the [download and install guide](/downloads/). Native and host toolchains still have different language and target subsets.
+The latest public release is **0.1.3** for Windows x86-64. Start with the [download and install guide](/downloads/). Native and host toolchains still have different language and target subsets.
 
 ## Choose a path
 
@@ -41,9 +41,9 @@ The latest public release is **0.1.2** for Windows x86-64. Start with the [downl
 - **[Tool documentation](/tools/nsdk/)** — NSDK, NSC, NSASM, NSLINK, and NSRUN.
 - **[Standard libraries](/reference/standard-library/)** — optional packages and their supported contracts.
 - **[Graphics course](/learn/52-graphics-apis/)** — learn Windows framebuffer drawing, OpenGL 1.1 and 4.6 Core, and current Vulkan device discovery.
-- **[Performance notes](/reference/performance/)** — a measured N# and CPython microbenchmark.
+- **[Performance benchmarks](/reference/performance/)** — published loop and cube-transform results, source links, and reproduction commands.
 - **[Downloads and release status](/downloads/)** — available artifacts and verified version information.
 
 ## Current status
 
-The current public release is `0.1.2` for Windows x86-64. A seven-run local benchmark measured native N# at about 101× faster than Python on one integer-loop workload, with matching checksums across N#, C, C++, Java, C#, and Python. That result applies to one integer workload and includes process startup; it is not a general language-speed claim. Read the [release and capability status](/reference/release-status/) and [full performance results](/reference/performance/) for scope and limits. This documentation is published at `nsharpp.github.io` from its separate repository.
+The current public release is `0.1.3` for Windows x86-64. The published benchmark samples are explicitly labeled with their SDK/compiler version; none is presented as an SDK 0.1.3 performance result. Read the [release and capability status](/reference/release-status/) and [full performance benchmark page](/reference/performance/) for measurements, source links, and limits. This documentation is published at `nsharpp.github.io` from its separate repository.

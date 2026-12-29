@@ -55,6 +55,6 @@ Try to answer from memory before opening the key.
 <summary>Show answers</summary>
 
 1. Which command checks the project before building? **`nsdk check`.**
-2. Does `nsdk test` run a discovered test suite in the published 0.1.2 SDK? **No; it aliases a source check.**
+2. Does `nsdk test` run a discovered test suite in the published 0.1.3 SDK? **No; it aliases a source check.**
 
 </details>

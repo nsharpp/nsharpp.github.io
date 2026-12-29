@@ -5,7 +5,7 @@ description: Reproducible CPU benchmark workloads, current N# results, source co
 
 # N# performance benchmarks
 
-This page publishes reproducible benchmark programs and measurements. The xorshift32 workload below uses the current native compiler sources in a fresh Stage 1–4 SDK build. The already-published SDK 0.1.3 archive predates these compiler changes, so these numbers do not describe that release archive.
+The published [NSDK 0.1.4 release](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.4) includes the native compiler optimizations described here. The measurements below came from a fresh Stage 1–4 source build immediately before the version bump; its reported version was 0.1.3, but the compiler code was unchanged for 0.1.4. These are source-build timings, not direct timings of the published ZIP.
 
 ## Xorshift32 integer loop
 

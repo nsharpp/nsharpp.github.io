@@ -4,15 +4,15 @@ import path from 'node:path';
 const endpoint = 'https://api.github.com/repos/Tobias30yt/nsharp-releases/releases?per_page=20';
 const knownRelease = {
   status: 'available',
-  tag: 'v0.1.3',
-  name: 'N# Development Kit 0.1.3',
-  url: 'https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.3',
+  tag: 'v0.1.4',
+  name: 'N# Development Kit 0.1.4',
+  url: 'https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.4',
   repository: 'Tobias30yt/nsharp-releases',
   assets: [
-    { name: 'NSDK-0.1.3-windows-x86_64.zip', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSDK-0.1.3-windows-x86_64.zip', size: 631616, digest: 'sha256:18cc8f8f1fe9740907befc44c31c6fd9e2dd67c6b5038302d10c642710ecca2d' },
-    { name: 'NSDK-0.1.3-windows-x86_64.zip.sha256', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSDK-0.1.3-windows-x86_64.zip.sha256', size: 96, digest: null },
-    { name: 'NSharp-Setup-v0.1.3.msi', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSharp-Setup-v0.1.3.msi', size: 335872, digest: 'sha256:76e1ef6908cd92ffaaa550f9fc14db3cbe9b494da59fdc0a2ab909776d17a3ab' },
-    { name: 'NSharp-Setup-v0.1.3.msi.sha256', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSharp-Setup-v0.1.3.msi.sha256', size: 91, digest: null },
+    { name: 'NSDK-0.1.4-windows-x86_64.zip', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.4/NSDK-0.1.4-windows-x86_64.zip', size: 638759, digest: 'sha256:d0f09676cff396a7df83e4bd3c09e7ba4f03cd6d96f9ef63f7b93a1fd0308b4a' },
+    { name: 'NSDK-0.1.4-windows-x86_64.zip.sha256', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.4/NSDK-0.1.4-windows-x86_64.zip.sha256', size: 96, digest: 'sha256:c91bd098d4cdfb7a1507d23399804f8089490a1764d2b59005556a34012b07c6' },
+    { name: 'NSharp-Setup-v0.1.4.msi', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.4/NSharp-Setup-v0.1.4.msi', size: 335872, digest: 'sha256:f37c8d0d16464aed821dfd249668b1e6fd48151678c70e0ac9964af257152051' },
+    { name: 'NSharp-Setup-v0.1.4.msi.sha256', url: 'https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.4/NSharp-Setup-v0.1.4.msi.sha256', size: 91, digest: 'sha256:9cbaf0281a30d55c2e50b5e37f0e9856b7daafce9c6e853e33dc5ce7fecd0176' },
   ],
 };
 let data = { ...knownRelease, checkedAt: new Date().toISOString(), source: 'verified-fallback' };

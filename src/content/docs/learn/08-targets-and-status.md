@@ -9,7 +9,7 @@ description: Choose a supported output and understand what is still experimental
 - Choose an appropriate starting project template.
 - Separate implemented features from planned system programming goals.
 
-The native Windows SDK supports raw BIN/freestanding, Windows console, Windows GUI, and Linux ELF64 project targets. The host compiler also supports selected PE32+, PhobOS PEX, ELF64 and package/object workflows. These lists describe different implementations; check the command reference for the tool your project actually runs.
+The native Windows SDK supports raw BIN/freestanding, Windows console, Windows GUI, Linux ELF64, and native-library project templates. PhobOS PEX and its host-compiler path were removed before v0.1.5. Check the command reference for the tool and target your project actually uses.
 
 Native NSC has completed repeated self-compilation through its Windows x64 Stage 1–4 chain, with Stages 2–4 byte-identical for the checked compiler source. That is a useful compiler milestone, not proof that every language feature is implemented. UEFI, bootable images, kernel APIs, hardware intrinsics, a complete platform ABI, and general-purpose runtime facilities remain unsupported.
 

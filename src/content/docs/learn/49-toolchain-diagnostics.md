@@ -17,7 +17,7 @@ If source checking succeeds but linking fails, inspect the selected target, entr
 
 Keep the first failing command and full output. Then reproduce the problem with the smallest project that still fails. Include the SDK version, target, relevant project settings, and whether the same behavior occurs with the stock template. This makes a report actionable without requiring someone to guess your environment.
 
-Remember that `nsdk test` in the published 0.1.3 SDK aliases a source check. It is not a test discovery runner. Use explicit runtime checks for behavior and label which platform and build you tested.
+Remember that `nsdk test` in the published 0.1.5 SDK aliases a source check. It is not a test discovery runner. Use explicit runtime checks for behavior and label which platform and build you tested.
 
 ## Common mistakes
 

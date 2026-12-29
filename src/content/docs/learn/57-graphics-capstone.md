@@ -35,7 +35,7 @@ Start with `examples/vulkan-devices`. Create an instance, get the physical-devic
 
 ## Current graphics boundary
 
-The `graphics.ill` package is version 0.1.0 and ships with the SDK 0.1.3. It contains CPU framebuffer drawing, a Windows OpenGL 1.1 fixed-function triangle path, OpenGL 4.6 Core and GLSL 4.60 helpers, and Vulkan loader/physical-device discovery. Vulkan logical devices and rendering, a portable window layer, and a game-engine abstraction are not exposed by this package.
+The `graphics.ill` package is version 0.1.0 and ships with the SDK 0.1.5. It contains CPU framebuffer drawing, a Windows OpenGL 1.1 fixed-function triangle path, OpenGL 4.6 Core and GLSL 4.60 helpers, and Vulkan loader/physical-device discovery. Vulkan logical devices and rendering, a portable window layer, and a game-engine abstraction are not exposed by this package.
 
 Read the [standard library catalog](/reference/standard-library/) for package selection and the [release status](/reference/release-status/) for what is present in a particular SDK build. A package source tree can contain newer work than an older installed SDK.
 

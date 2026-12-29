@@ -11,9 +11,9 @@ description: Pick a verified N# project shape and understand its output contract
 
 ## Start with a small project
 
-The repository includes executable-source examples under `examples/arithmetic`, `examples/control-flow`, and `examples/multifile`. They return values from N# entry functions; the first two use the host compiler's flat image path. The multifile example shows one `.link` project selecting another source file. Start with one of these before adding pointers, unsafe memory operations, package imports, or platform calls.
+The repository includes executable-source examples under `examples/arithmetic`, `examples/control-flow`, and `examples/multifile`. They return values from N# entry functions. The multifile example shows one `.link` project selecting another source file. Start with one of these before adding pointers, unsafe memory operations, package imports, or platform calls.
 
-For an installed SDK, `nsdk init HelloWorld --template windows-console` creates a Windows console project. Run `nsdk check`, `nsdk build`, and `nsdk run` in that directory; the program prints `Hello World!`. For a minimal freestanding project, choose `raw-bin` instead. Raw BIN has no output API by itself. These templates are distinct from the host compiler's PE/ELF/PEX output paths.
+For an installed SDK, `nsdk init HelloWorld --template windows-console` creates a Windows console project. Run `nsdk check`, `nsdk build`, and `nsdk run` in that directory; the program prints `Hello World!`. For a minimal freestanding project, choose `raw-bin` instead. Raw BIN has no output API by itself.
 
 ## Project progression
 

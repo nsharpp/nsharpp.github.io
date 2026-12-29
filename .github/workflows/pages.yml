@@ -20,26 +20,13 @@ jobs:
     steps:
       - name: Check out website
         uses: actions/checkout@v4
-      - name: Check out current N# compiler
-        uses: actions/checkout@v4
-        with:
-          repository: Tobias30yt/nsharp
-          path: nsharp-source
-          ref: main
-          token: ${{ secrets.NSHARP_SOURCE_TOKEN }}
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Check docs and executable examples
+      - name: Check docs and example contracts
         run: npm run check
-        env:
-          NSHARP_ROOT: ${{ github.workspace }}/nsharp-source
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

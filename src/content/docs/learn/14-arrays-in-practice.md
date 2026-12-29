@@ -6,7 +6,7 @@ description: Store several same-typed values and make indexing assumptions visib
 ## Objectives
 
 - Read a fixed-size array type and initializer.
-- Explain why indexing is inside `unsafe` in the host compiler.
+- Compare the former host compiler's indexing rules with native NSC's bounds behavior.
 - Check the valid index range before using an array element.
 
 ## A fixed-size collection
@@ -32,7 +32,7 @@ This program changes the middle element and then checks all three values. The ar
 
 ## Bounds are a program responsibility
 
-The host compiler requires `unsafe` for array indexing. In the native compiler, constant out-of-range indices are diagnosed and dynamic out-of-range indices trap at runtime. Both behaviors are useful, but they are not a replacement for deciding which index is valid in your algorithm.
+The former Python compiler required `unsafe` for array indexing; it was removed before v0.1.5. Native NSC diagnoses constant out-of-range indices and traps on dynamic out-of-range indices. Neither behavior replaces deciding which index is valid in your algorithm.
 
 For a fixed array of length three, a loop index should start at zero and stop before it reaches three. If you have to calculate the bound, write down the invariant: “At the top of each iteration, the index is between zero and the length minus one.” This simple habit catches many off-by-one errors before they become memory bugs.
 

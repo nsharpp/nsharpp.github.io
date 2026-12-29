@@ -17,7 +17,7 @@ Before building, write down the target, entry point, inputs, output behavior, an
 
 ## Explain your result
 
-Prepare a short handoff with the source revision, N# SDK version, selected target, project inputs, commands, and observed outcomes. Describe one limitation that affects your design and one thing you have not tested. If you used the host compiler for an example, label that evidence as host-only; do not silently transfer it to native NSC.
+Prepare a short handoff with the source revision, N# SDK version, selected target, project inputs, commands, and observed outcomes. Describe one limitation that affects your design and one thing you have not tested. Some older lessons discuss the removed Python compiler; do not treat those historical examples as verification for native NSC.
 
 ## Common mistakes
 
@@ -28,7 +28,7 @@ Prepare a short handoff with the source revision, N# SDK version, selected targe
 
 ## Exercise
 
-What evidence would you give a reviewer to support the claim: “This small project builds and runs with the N# 0.1.3 Windows console SDK”?
+What evidence would you give a reviewer to support the claim: “This small project builds and runs with the N# 0.1.5 Windows console SDK”?
 
 <details>
 <summary>Show solution</summary>

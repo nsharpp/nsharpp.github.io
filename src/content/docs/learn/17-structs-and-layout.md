@@ -1,6 +1,6 @@
 ---
 title: Structs and layout
-description: Group related values and inspect host compiler layout.
+description: Group related values and understand layout limits.
 ---
 
 ## Objectives
@@ -11,7 +11,7 @@ description: Group related values and inspect host compiler layout.
 
 ## Group values with a struct
 
-A `struct` groups named fields into one value. A field has its own type, and field access uses a dot. The host compiler lays out fields with natural alignment and may insert padding so fields begin at aligned addresses.
+A `struct` groups named fields into one value. A field has its own type, and field access uses a dot. The former Python compiler laid out fields with natural alignment and may insert padding so fields begin at aligned addresses.
 
 ```nsharp verify=42
 #link main.link
@@ -36,7 +36,7 @@ class Main (
 
 The `Outer` value includes a byte-sized tag, an `Inner` value, and a 64-bit tail. The compiler's layout includes padding where needed to satisfy alignment. `sizeof[Outer]` reports the total layout size; `alignof[Outer]` reports the type's alignment.
 
-This lesson's aggregate layout is supported by the host compiler. The native compiler has a narrower aggregate feature set. Treat layout as compiler-specific until the exact tool reports and documents the required support.
+This lesson describes aggregate layout from the former Python compiler, which was removed before v0.1.5. Native NSC has a narrower aggregate feature set; do not rely on this layout in a native project unless the installed compiler documents the needed support.
 
 ## Layout is an interface concern
 

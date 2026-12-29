@@ -5,7 +5,7 @@ description: Reproducible CPU benchmark workloads, current N# results, source co
 
 # N# performance benchmarks
 
-The published [NSDK 0.1.4 release](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.4) includes the native compiler optimizations described here. The measurements below came from a fresh Stage 1–4 source build immediately before the version bump; its reported version was 0.1.3, but the compiler code was unchanged for 0.1.4. These are source-build timings, not direct timings of the published ZIP.
+The published [NSDK 0.1.5 release](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.5) uses the native self-hosted compiler. The xorshift measurements below are from an earlier fresh Stage 1–4 build of the same native compiler implementation; they are not timings measured from the published v0.1.5 ZIP.
 
 ## Xorshift32 integer loop
 
@@ -43,13 +43,13 @@ This is **not a valid loop-throughput comparison**. Inspection of Clang's optimi
 
 ## Fixed-point cube transform
 
-This CPU workload applies the same Q16.16 fixed-point Y rotation to eight cube vertices for 200,000 frames. It checks matching checksums before timing and includes process startup. N# was compiled with the host compiler, not the installed native NSDK. It does not measure rendered frames, GPU throughput, OpenGL, or Vulkan.
+This historical CPU workload applied the same Q16.16 fixed-point Y rotation to eight cube vertices for 200,000 frames. It checked matching checksums before timing and included process startup. The recorded N# result used the former Python compiler, which was removed before v0.1.5; it is retained only as historical data and is not a native NSDK comparison. It does not measure rendered frames, GPU throughput, OpenGL, or Vulkan.
 
 Recorded on Windows 11 x64 with Python 3.12.10, Clang 23.1.7, and OpenJDK 25.0.5.1:
 
 | Implementation | Median | Checksum |
 | --- | ---: | ---: |
-| N# host compiler | 21.769 ms | 2036011408 |
+| N# (former Python compiler; historical) | 21.769 ms | 2036011408 |
 | C, Clang `-O0` | 20.338 ms | 2036011408 |
 | C, Clang `-O2` | 12.407 ms | 2036011408 |
 | Python 3.12 | 1,060.872 ms | 2036011408 |
@@ -70,12 +70,12 @@ python .\nsdk_dist.py --output .\dist\NSDK-speed-opt.zip --without-extension
 .\benchmarks\speed\run.ps1 -Runs 11 -Warmups 1 -ArchivePath .\dist\NSDK-speed-opt.zip
 ```
 
-The distribution build seeds Stage 1 with the repository's host compiler, then rebuilds Stages 2–4 natively; those three stages must be byte-identical. The runner prints the archive SHA-256 and toolchain versions, validates matching checksums, rotates run order, and reports every sample and the median. Java and C# timings include runtime and JIT startup.
+The distribution build seeds Stage 1 with the SHA-256-pinned native Stage 0 compiler, then builds Stages 2–4 natively; Stages 2–4 must be byte-identical. Python runs the build and benchmark scripts but does not compile N# source. The runner prints the archive SHA-256 and toolchain versions, validates matching checksums, rotates run order, and reports every sample and the median. Java and C# timings include runtime and JIT startup.
 
 Use `-Steps 100000000` for a longer run. For example, `.\benchmarks\speed\run.ps1 -Steps 100000000 -Runs 3 -Warmups 1 -ArchivePath .\dist\NSDK-speed-opt.zip` runs all languages at 100 million steps; Python will take substantially longer.
 
 ## Release status and limits
 
-The current xorshift result is from a **fresh local source build** that reports NSDK version 0.1.3; it is not the previously published 0.1.3 asset. Microsoft Defender had quarantined the native binaries from that older release on the test host, so those old assets were not used for these measurements. The benchmark was rebuilt from current sources through the normal bootstrap and did not bypass Defender.
+The xorshift result is from a **fresh local source build**, not the published v0.1.5 ZIP. Its native compiler source is unchanged in the v0.1.5 cleanup; still, no v0.1.5 release-asset timing is claimed here. The historical cube result used the former Python compiler and cannot be reproduced from the current source checkout.
 
 CPU, operating system, compiler/runtime versions, power settings, and background load can change results. None of these CPU workloads predicts I/O, allocation, graphics, or performance across other algorithms.

@@ -26,7 +26,7 @@ The first three routes can display pixels. The Vulkan route is only a discovery 
 
 ## Select the package
 
-The source package is `lib/graphics.ill`, version 0.1.0, bundled with the published N# SDK 0.1.3. Keep it in the project and select it through `project.link`. Import the exact exported symbols your source uses. A project can use one route without calling the others; linking the package does not mean every API is initialized.
+The source package is `lib/graphics.ill`, version 0.1.0, bundled with the published N# SDK 0.1.5. Keep it in the project and select it through `project.link`. Import the exact exported symbols your source uses. A project can use one route without calling the others; linking the package does not mean every API is initialized.
 
 The examples are Windows x86-64 projects. The OpenGL 4.6 cube builds with a freshly bootstrapped native Stage 4 NSDK. The OpenGL 1.1 triangle also builds with native NSDK; the older OpenGL cube directory is a host-compiler example. The Vulkan device probe uses the Windows console template and loads the Vulkan runtime only when its code calls `GraphicsVulkan.create_instance`.
 

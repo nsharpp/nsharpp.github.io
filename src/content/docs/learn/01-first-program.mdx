@@ -13,7 +13,7 @@ import LessonEditor from '../../../components/LessonEditor.astro';
 
 ## How N# runs
 
-N# is a compiled language. The published 0.1.3 Windows SDK ships native NSDK and NSC executables. They are self-hosted, and the installed project workflow does not require Python. Python remains in the source checkout to seed the first native compiler stage. This course starts with native NSDK.
+N# is a compiled language. The published 0.1.5 Windows SDK ships native NSDK and NSC executables. They are self-hosted, and the installed project workflow does not require Python. Release builds seed Stage 1 with a pinned native compiler executable. This course starts with native NSDK.
 
 For the hands-on path, install the Windows x86-64 SDK from [Downloads](/downloads/), then create a console project in PowerShell:
 
@@ -47,20 +47,13 @@ The generated raw image returns 42; it does not print text. It has no implicit c
 
 <LessonEditor />
 
-The editor can copy or download this sample. **Optional host-compiler path:** if you have the compiler source checkout and Python installed, run the exact arithmetic source with:
-
-```powershell
-py -3 nsc.py build path\to\main.n --target x86_64-none --abi nsharp64-v0 --entry Main.main --base 0x100000 --output main.bin --manifest main.json
-py -3 nsrun.py main.bin --manifest main.json
-```
-
-The runner reports `Main.main returned 42`. It executes trusted native code and is not a sandbox. Most learners can stay on the installed NSDK path above; this host command is useful when comparing the two toolchains.
+The editor can copy or download this sample. To build a program with the released toolchain, use the native NSDK project commands above. Direct NSC builds produce Windows PE executables; they do not use the removed Python compiler's flat-image and manifest command line.
 
 ## Common mistakes
 
 - Omitting `#link` or pointing it at a missing file.
 - Expecting `return 42` to print `42`.
-- Assuming the host and native NSDK support exactly the same project features.
+- Assuming an example in an older lesson uses only features supported by native NSC.
 
 ## Exercise
 

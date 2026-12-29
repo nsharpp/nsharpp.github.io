@@ -19,7 +19,7 @@ The representation is fixed-size storage. It does not contain a hidden length fi
 
 Check each index separately. If a matrix has two rows, row index 2 is invalid, regardless of the column index. If each row has two elements, column index 2 is also invalid. With nested indexing, an incorrect first index can make the whole second access invalid.
 
-In the host compiler, array indexing requires `unsafe`. The native compiler has constant-index diagnostics and runtime traps for dynamic out-of-range indices. Neither compiler turns a nested array into a bounds-checked collection with resize operations.
+The former Python compiler required `unsafe` for array indexing; it is no longer available in the repository. Native NSC diagnoses constant out-of-range indices and traps on dynamic out-of-range indices. Fixed-size arrays are not resizable collections.
 
 ## Common mistakes
 

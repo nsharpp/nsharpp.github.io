@@ -11,7 +11,7 @@ description: Pick an N# library package by its API, storage model, and platform 
 
 ## Choose the smallest package that fits
 
-N# does not import a standard library automatically. The 0.1.3 SDK bundles optional packages for low-level bytes, text, arithmetic, allocation, collections, encoding, checksums, geometry, fixed-point values, paths, Windows APIs, and graphics. The package version is 0.1.0, separate from the SDK version. Read the [full library catalog](/reference/standard-library/) for exported names and exact contracts.
+N# does not import a standard library automatically. The 0.1.5 SDK bundles optional packages for low-level bytes, text, arithmetic, allocation, collections, encoding, checksums, geometry, fixed-point values, paths, Windows APIs, and graphics. The package version is 0.1.0, separate from the SDK version. Read the [full library catalog](/reference/standard-library/) for exported names and exact contracts.
 
 For byte operations, start with `Core` or the smaller `Memory` API. For bounded text, use `String`; its byte-oriented functions need lengths except `String.length`, which expects NUL termination. For numeric algorithms use `Math`, or `Fixed` when a Q32.32 fixed-point representation fits the problem. `Collections` provides selected `u64` structures backed by storage you supply. `Alloc` offers a caller-buffer bump allocator; it does not create an operating-system heap.
 

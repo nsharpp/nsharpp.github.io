@@ -27,7 +27,7 @@ Use the native SDK's `version`, `doctor`, and `env` commands to establish which 
 
 ## Environment matters
 
-Native NSDK is self-hosted and does not require Python. If you also use Python-hosted tools, record that choice separately so a helper command does not accidentally use a different compiler than the SDK project. For Linux output, run the result in Linux; a Windows host does not execute an ELF64 binary directly. For raw BIN, use the expected loader and manifest contract instead of treating it as a regular Windows executable.
+Native NSDK is self-hosted and does not require Python. Python is used by repository build and test automation, not to compile installed N# projects. For Linux output, run the result in Linux; a Windows host does not execute an ELF64 binary directly. For raw BIN, use the expected runner and image contract instead of treating it as a regular Windows executable.
 
 ## Common mistakes
 
@@ -55,6 +55,6 @@ Try to answer from memory before opening the key.
 <summary>Show answers</summary>
 
 1. Which command checks the project before building? **`nsdk check`.**
-2. Does `nsdk test` run a discovered test suite in the published 0.1.3 SDK? **No; it aliases a source check.**
+2. Does `nsdk test` run a discovered test suite in the published 0.1.5 SDK? **No; it aliases a source check.**
 
 </details>

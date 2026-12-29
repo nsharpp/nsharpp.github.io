@@ -1,26 +1,26 @@
 ---
 title: Downloads and release status
-description: Verified N# SDK 0.1.3 artifacts and installation guidance.
+description: Verified N# SDK 0.1.5 artifacts and installation guidance.
 ---
 
 ## Current public release
 
-The latest published release is **N# Development Kit 0.1.3** for Windows x86-64. The portable archive and MSI are available with SHA-256 files. The SDK ships native NSDK, NSC, NSASM, NSLINK, and NSRUN executables; installed commands do not start Python.
+The latest published release is **N# Development Kit 0.1.5** for Windows x86-64. The portable ZIP and MSI are available with SHA-256 files. The SDK ships native NSDK, NSC, NSASM, NSLINK, and NSRUN executables; installed commands do not start Python.
 
-- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSDK-0.1.3-windows-x86_64.zip)
-- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSDK-0.1.3-windows-x86_64.zip.sha256)
-- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSharp-Setup-v0.1.3.msi)
-- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.3/NSharp-Setup-v0.1.3.msi.sha256)
-- [View the v0.1.3 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.3)
+- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.5/NSDK-0.1.5-windows-x86_64.zip)
+- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.5/NSDK-0.1.5-windows-x86_64.zip.sha256)
+- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.5/NSharp-Setup-v0.1.5.msi)
+- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.5/NSharp-Setup-v0.1.5.msi.sha256)
+- [View the v0.1.5 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.5)
 
-Archive: 631,616 bytes; SHA-256: `18cc8f8f1fe9740907befc44c31c6fd9e2dd67c6b5038302d10c642710ecca2d`.
-Installer: 335,872 bytes; SHA-256: `76e1ef6908cd92ffaaa550f9fc14db3cbe9b494da59fdc0a2ab909776d17a3ab`.
+Archive: 637,428 bytes; SHA-256: `0c9e71575cda9a24ed73a62325fa16eebf7d7a253f754b18e9b0f7e54131d8b1`.
+Installer: 335,872 bytes; SHA-256: `901827237e8be9249491efe304ef6bb553d9dce23b680ce221494280fa91227e`.
 
-Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.3-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
+Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.5-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
 
 ## Installation
 
-To install, run the MSI or extract the portable archive. For the archive, open PowerShell in its extracted directory and follow its included setup instructions. Then create and run a console project:
+Run the MSI or extract the portable archive. For the archive, open PowerShell in its extracted directory and follow its included setup instructions. Then create and run a console project:
 
 ```powershell
 nsdk init HelloWorld --template windows-console
@@ -30,11 +30,11 @@ nsdk build
 nsdk run
 ```
 
-The v0.1.3 native NSDK also supports freestanding, Windows GUI, Linux ELF64, and native-library projects. Linux ELF64 output was executed under WSL 2; a separate Linux SDK archive is not published. See [release and capability status](/reference/release-status/) for verified features and current boundaries.
+The v0.1.5 native NSDK also supports freestanding, Windows GUI, Linux ELF64, and native-library projects. Linux ELF64 output is supported, but Linux execution was not verified in the v0.1.5 release environment because WSL access was denied. A separate Linux SDK archive is not published. See [release and capability status](/reference/release-status/) for verified features and current boundaries.
 
-The v0.1.3 release added `nsdk publish OWNER/REPO TAG ASSET`. It registers a `.ill` file already attached to a public GitHub Release; it does not upload package binaries. See the [package submission guide](/packages/submit/) and [NSDK reference](/tools/nsdk/).
+The native `nsdk publish OWNER/REPO TAG ASSET` command registers a `.ill` file already attached to a public GitHub Release; it does not upload package binaries. See the [package submission guide](/packages/submit/) and [NSDK reference](/tools/nsdk/).
 
-The build refreshes the release metadata at [`releases.json`](/releases.json). The direct links above point to v0.1.3; the release feed checks GitHub for newer published versions when the website is built.
+The build refreshes the release metadata at [`releases.json`](/releases.json). The direct links above point to v0.1.5; the release feed checks GitHub for newer published versions when the website is built.
 
 <section aria-live="polite" data-release-feed>
   <p>Checking the latest release metadata…</p>

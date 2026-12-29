@@ -11,7 +11,7 @@ description: Reason about fixed-width wraparound and undefined arithmetic edges.
 
 ## Width is part of the meaning
 
-An `i8` value has a different range and representation from an `i32` value. In the host compiler, arithmetic wraps to the declared width. For example, adding one to the largest positive `i8` value produces the smallest negative `i8` value. Unsigned arithmetic wraps from its maximum back to zero.
+An `i8` value has a different range and representation from an `i32` value. The former Python compiler wrapped arithmetic to the declared width. For example, adding one to the largest positive `i8` value produced the smallest negative `i8` value. Unsigned arithmetic wrapped from its maximum back to zero. That compiler was removed before v0.1.5; verify overflow behavior with native NSC before depending on it.
 
 ```nsharp verify=42
 #link main.link
@@ -25,7 +25,7 @@ class Main (
 )
 ```
 
-This example shows the host compiler's fixed-width behavior. It is not a request to rely on overflow for ordinary application logic. The native compiler has its own support subset; verify behavior with the exact installed tool before depending on an edge case.
+This example records former host-compiler behavior. It is not a request to rely on overflow for ordinary application logic. Verify fixed-width edge cases with the exact installed native tool before depending on them.
 
 ## Guard operations with edge cases
 

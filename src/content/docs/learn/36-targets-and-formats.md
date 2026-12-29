@@ -13,7 +13,7 @@ description: Match a build target to the loader and services that will run it.
 
 A target describes assumptions about where code will run. An output format describes how bytes and metadata are arranged for a loader or consumer. They are related, but not interchangeable: a PE file does not create Windows services, and ELF output does not provide Linux libraries automatically.
 
-The published 0.1.3 native SDK includes templates for raw binary, freestanding output, Windows console, Windows GUI, Linux ELF64, and native-library projects. Use the template closest to the real deployment environment, then inspect the generated project settings and the release status for its limits. Raw output is useful when a separate loader owns startup. A console or GUI program needs the matching platform conventions. A library needs a consumer-compatible interface and object/package path.
+The published 0.1.5 native SDK includes templates for raw binary, freestanding output, Windows console, Windows GUI, Linux ELF64, and native-library projects. Use the template closest to the real deployment environment, then inspect the generated project settings and the release status for its limits. Raw output is useful when a separate loader owns startup. A console or GUI program needs the matching platform conventions. A library needs a consumer-compatible interface and object/package path.
 
 NSLINK currently supports selected COFF link paths for flat binary, PE64, and static ELF64 output. The target's startup behavior matters: the documented ELF path uses a small `_start` wrapper and Linux syscalls, while a Windows PE program depends on Windows loader and subsystem behavior. A file extension is not proof that all platform features are present.
 

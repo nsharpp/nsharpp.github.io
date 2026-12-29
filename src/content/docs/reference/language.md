@@ -20,7 +20,7 @@ class Main (
 )
 ```
 
-Statements end at a newline or semicolon. Parentheses delimit function bodies and control-flow blocks. The link file may be empty or contain comments. It can select source files and `.ill` packages in the host compiler implementation.
+Statements end at a newline or semicolon. Parentheses delimit function bodies and control-flow blocks. A `.link` file can name additional N# source files. Native NSDK projects select `.ill` packages through their project configuration and explicit imports.
 
 ## Types
 
@@ -54,22 +54,22 @@ Supported statements include declarations, assignment, function-call expression 
 
 ## Memory and data layout
 
-The host compiler supports local scalar values, pointers, arrays, structs, static scalar data and string views. Dereferencing, pointer arithmetic and pointer writes require `unsafe`. Array indexing is also an unsafe operation in the host compiler. Fixed-size arrays are implemented in the native compiler too; it diagnoses constant out-of-range indices and emits a runtime trap for dynamic out-of-range indices. Local aggregate arguments are passed by reference under the host compiler's internal N# ABI; aggregate returns are not implemented. Struct fields use natural alignment and padding in the host compiler.
+Native NSC supports local scalar values, pointers, fixed-size arrays, control flow, and the documented unsafe pointer operations. Constant out-of-range array indices are diagnosed; dynamic out-of-range indices trap at runtime. String views and aggregate behavior described in some older lessons came from the former Python compiler and are not a promise of native NSC 0.1.5.
 
-The `nsharp64-v0` ABI is an internal scalar calling convention. It uses integer argument registers and stack arguments, and returns scalar results in EAX/RAX. It is not a general Windows x64 or System V interoperability promise. C interoperability exists only for explicitly selected host `.ill` packages containing compatible ELF64 objects and supported relocations.
+The `nsharp64-v0` ABI is an internal scalar calling convention. It uses integer argument registers and stack arguments, and returns scalar results in EAX/RAX. It is not a general Windows x64 or System V interoperability promise. Native `.ill` packages may include supported AMD64 COFF object members; C interoperability and C-header imports are not provided.
 
 ## Modules, imports and packages
 
-`import Namespace.symbol` requests a package export. `import "header.h"` requests a C header for supported host package workflows. `.link` files can list `.n` sources and `.ill` packages, declare `#autoimport source.n [import Namespace.symbol]`, and identify excluded package code with `#compile.exclude:`.
+`import Namespace.symbol` requests a package export. `.link` files can list `.n` sources, declare `#autoimport source.n [import Namespace.symbol]`, and identify excluded package code with `#compile.exclude:`. Native NSDK projects select `.ill` packages through their project configuration.
 
-Both toolchains support selected `.ill` package workflows, but their package formats and implementation boundaries differ. The native SDK statically links N# source and supported AMD64 COFF members; it does not compile C-source package members or import C headers. The host compiler has additional package and C interoperability paths. Check the [NSDK reference](/tools/nsdk/) for native package limits.
+Native NSDK supports selected `.ill` packages and statically links N# source and supported AMD64 COFF members. It does not compile C-source package members or import C headers. The former Python compiler and its host-specific package paths were removed from the source repository before v0.1.5. Check the [NSDK reference](/tools/nsdk/) for native package limits.
 
 ## Lexical forms
 
 Identifiers start with an ASCII letter or underscore and continue with letters, digits or underscores. Integer literals are decimal, `0x` hexadecimal, or `0b` binary. Single-line `//` and block `/* ... */` comments are recognized. String literals use double quotes and are decoded as UTF-8. Newlines and semicolons separate simple statements.
 
-Reserved words in the current host frontend include `class`, `fn`, `let`, `var`, `const`, `static`, `if`, `else`, `while`, `break`, `continue`, `return`, `import`, `true`, `false`, `null`, `struct`, `enum`, `unsafe`, `sizeof`, `alignof`, `as`, and the built-in type names.
+Reserved words in the language include `class`, `fn`, `let`, `var`, `const`, `static`, `if`, `else`, `while`, `break`, `continue`, `return`, `import`, `true`, `false`, `null`, `struct`, `enum`, `unsafe`, `sizeof`, `alignof`, `as`, and the built-in type names. Native NSC support is a subset of this syntax.
 
 ## Status boundaries
 
-This reference describes implemented subsets in the repository, not a complete language specification. Generic functions, floating-point types, overloads, aggregate returns, external function pointers, hardware intrinsics and bootable image generation are not supported. The native self-hosted compiler has a narrower language surface than the host Python compiler. Check the command-specific and implementation-status pages before relying on a feature in a native-toolchain project.
+This reference describes N# syntax and current implementation limits, not a complete language specification. Generic functions, floating-point types, overloads, aggregate returns, external function pointers, hardware intrinsics and bootable image generation are not supported in the released native toolchain. The former Python compiler is no longer in the repository; older lessons that mention host-only features are historical material, not alternate commands for v0.1.5. Check the command-specific and [release status](/reference/release-status/) pages before relying on a feature.

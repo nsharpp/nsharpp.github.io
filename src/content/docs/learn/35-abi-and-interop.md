@@ -13,7 +13,7 @@ description: Plan safe boundaries between N# code, object files, and operating s
 
 An application binary interface describes how separately compiled code communicates. At minimum, a caller and callee must agree on argument locations, result locations, preserved registers, stack alignment, symbol naming, and data layout. They also need matching assumptions about errors and ownership. If either side disagrees, a call can appear to work for simple values and corrupt state for more complex ones.
 
-N# support varies by toolchain path and target. The host compiler has features that the native compiler does not yet support, and the native assembler and linker accept only implemented subsets. Treat a C header, a familiar symbol, or a COFF file as evidence of format compatibility only; none by itself proves that N# can safely call that interface. Check release status and the exact installed tool's capability output before designing around an external ABI.
+Native N# support varies by target. The language and native assembler/linker accept documented subsets. Treat a C header, a familiar symbol, or a COFF file as evidence of format compatibility only; none by itself proves that N# can safely call that interface. Check release status and the exact installed tool's capability output before designing around an external ABI.
 
 For a boundary you control, write a small contract first: integer widths, pointer ownership, buffer lengths, which side allocates and frees, and what errors mean. Start with fixed-width scalar arguments and a tiny test. Avoid passing structs until layout and alignment have been verified for both sides. Avoid callbacks until indirect calls and the target ABI are both supported.
 

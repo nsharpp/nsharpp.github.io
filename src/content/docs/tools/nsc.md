@@ -1,31 +1,22 @@
 ---
 title: NSC compiler
-description: N# compiler commands and supported output paths.
+description: Native N# compiler commands and supported output paths.
 ---
 
-NSC checks and compiles N# source. The public 0.1.3 SDK ships a native, self-hosted Windows compiler. The Python host compiler remains in the source checkout for Stage 1 bootstrap and host-side workflows; it is not included in the portable SDK. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
+NSC checks and compiles N# source. N# Development Kit 0.1.5 ships the native self-hosted Windows compiler. The former Python compiler and its host-only test suite have been removed from the source repository. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
 
 ## Native compiler commands
 
-The verified native CLI reports:
+The native CLI reports:
 
 ```text
-nsc.exe version|help|check <file.n>|build <file.n> -o <file.exe>
+nsc.exe version|help|capabilities --json|check <file.n>|build <file.n> -o <file.exe>
 ```
 
-It also supports capability reporting, direct PE32+ executable builds and AMD64 COFF object output through the native toolchain. Check and build validate the source subset accepted by that compiler build. Native NSC emits Windows PE executables; native multi-object workflows use COFF plus NSLINK. The native SDK can statically link supported `.ill` package members written in N# or supplied as AMD64 COFF objects.
+NSC builds Windows PE32+ executables and can emit AMD64 COFF objects for the native linker pipeline. The NSDK also builds Linux ELF64 outputs and links supported `.ill` package members. Native command options and supported language features are narrower than a general purpose compiler; consult the installed help and [release status](/reference/release-status/) before relying on a feature.
 
-## Host compiler workflows
-
-The source checkout retains a Python-hosted compiler for bootstrap and host-side workflows. The installed SDK archive does not ship it. Host builds expose additional targets and package functionality; those commands are not part of the native distribution. Common source-checkout commands include:
-
-```powershell
-py -3 nsc.py check examples/arithmetic/main.n --target x86_64-none --abi nsharp64-v0
-py -3 nsc.py build examples/arithmetic/main.n --target x86_64-none --abi nsharp64-v0 --entry Main.main --output answer.bin --manifest answer.json
-```
-
-Raw `.bin` is the primary freestanding output. Host builds also support selected PE32+, PEX, ELF64 and package/object workflows described in the root implementation and release status. Exact options vary by source and build; use that compiler's help output as authoritative.
+The release bootstrap uses a SHA-256-pinned native Stage 0 executable, builds NSC through Stages 1–4, and requires Stage 2–4 compiler files to be byte-identical. This verifies the release compiler chain; it does not prove complete language support.
 
 ## Important constraints
 
-The `nsharp64-v0` convention is custom and limited. It is not a general platform ABI. Native packages do not compile C source or import C headers, and the native language subset still lacks some host features, including complete string and aggregate support. See the [language overview](/reference/language/) and [release status](/reference/release-status/) before relying on a feature. Builds fail for unsupported constructs rather than providing an implicit runtime.
+The `nsharp64-v0` convention is custom and limited. It is not a general platform ABI. Native packages do not compile C source or import C headers. The current native compiler subset does not support every construct described in older language notes, including complete string and aggregate support. Builds fail for unsupported constructs rather than providing an implicit runtime.

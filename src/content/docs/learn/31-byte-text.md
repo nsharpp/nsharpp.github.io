@@ -11,7 +11,7 @@ description: Process UTF-8 bytes carefully and keep text boundaries explicit.
 
 ## A string view is a span of bytes
 
-In the host compiler, `str` is a pointer plus a byte length. It tells a function where the bytes are and how many bytes to inspect. It does not own those bytes, find a terminator, or automatically convert byte indexes into Unicode character indexes.
+The former Python compiler represented `str` as a pointer plus a byte length. It told a function where the bytes were and how many bytes to inspect. It did not own those bytes, find a terminator, or automatically convert byte indexes into Unicode character indexes. That compiler was removed before v0.1.5.
 
 For a byte-oriented parser, make its contract explicit: which encoding is expected, what counts as a valid input, whether the parser accepts partial input, and what happens on malformed bytes. Keep the current position within the view length before reading. A NUL byte is just one possible byte value; it is not the length contract for a view.
 
@@ -19,7 +19,7 @@ For a byte-oriented parser, make its contract explicit: which encoding is expect
 
 ASCII characters use one byte in UTF-8. Non-ASCII characters can use several. If a parser needs Unicode character boundaries, it must decode UTF-8 and advance by the full sequence length. Advancing by one byte is correct only when the algorithm is deliberately operating on bytes or has proved that the relevant range is ASCII.
 
-The native compiler does not yet implement the full string-view feature set. Use this material with the host compiler or wait for native NSC support to be reported by the installed build. The native SDK remains the recommended installed workflow for the rest of the course.
+The native compiler does not implement the full string-view feature set. Treat this material as a historical data-model lesson; the removed host compiler is not available as an alternate workflow. The native SDK remains the supported installed workflow.
 
 ## Common mistakes
 

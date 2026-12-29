@@ -18,7 +18,7 @@ let operation: fn[i32] -> i32 = &Main.double
 let result: i32 = operation[21]
 ```
 
-This is a syntax sketch, not a runnable example: the host compiler accepts this shape, but its runner currently faults when executing this one-argument indirect-call case. The native compiler does not support general indirect function calls. Keep both limitations visible and do not infer working runtime support from parsing or compilation alone.
+This is a historical syntax sketch, not a runnable example in the 0.1.5 toolchain. The former Python compiler accepted this shape, but its runner faulted on this one-argument indirect-call case. Native NSC does not support general indirect function calls. Do not infer runtime support from a syntax sketch.
 
 ## Why the type matters
 
@@ -30,7 +30,7 @@ Function pointers are not general external function pointers. The custom N# call
 
 - Assigning a function with a different signature to the pointer.
 - Treating a function pointer as an ordinary data pointer.
-- Assuming indirect calls work in the native compiler because they work in the host compiler.
+- Assuming an indirect-call syntax sketch is supported by native NSC.
 - Passing a N# function pointer to an external API without an ABI adapter.
 
 ## Exercise

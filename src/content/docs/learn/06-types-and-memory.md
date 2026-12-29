@@ -26,7 +26,7 @@ class Main (
 )
 ```
 
-The host compiler requires `unsafe` for array indexing. The native compiler diagnoses constant out-of-range indices and traps on dynamic out-of-range access; do not assume every toolchain reports a bad index in the same way. Local pointers, address-of, dereference and scaled pointer arithmetic are also supported, with dereference and pointer arithmetic requiring `unsafe`.
+Native NSC diagnoses constant out-of-range array indices and traps on dynamic out-of-range access. Some older lessons describe different behavior from the removed Python compiler; that compiler is not available in v0.1.5. Local pointers, address-of, dereference and scaled pointer arithmetic are supported, with dereference and pointer arithmetic requiring `unsafe`.
 
 `sizeof[T]` and `alignof[T]` are available for supported types. The current ABI is not a complete platform ABI. Aggregate returns, broad external interoperability, heap allocation, and a standard runtime are not available as general language services. Native and host support for strings and aggregates differs; check the [language reference](/reference/language/) before using those features.
 
@@ -43,7 +43,7 @@ Why is the array access inside `unsafe`?
 <details>
 <summary>Show solution</summary>
 
-The compiler does not provide general dynamic bounds checking for the host array operation, so the programmer must ensure each index is valid. `unsafe` marks that responsibility.
+The former Python compiler required `unsafe` for array indexing; that historical rule does not describe the released native compiler. In native code, still validate indices before accessing data and consult the installed NSC documentation for supported array operations.
 
 </details>
 

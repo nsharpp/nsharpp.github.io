@@ -9,9 +9,9 @@ description: Understand string views, byte lengths, and host-native differences.
 - Distinguish a string view from an owning string object.
 - Check whether a string feature is available in the selected compiler.
 
-## The host compiler's string view
+## Historical string-view model
 
-In the host compiler, `str` is a view containing a pointer to UTF-8 bytes and a byte length. It is not a managed string object and does not allocate or own its storage. The length counts bytes, so it can be larger than the number of visible characters.
+The former Python compiler represented `str` as a view containing a pointer to UTF-8 bytes and a byte length. It was not a managed string object and did not allocate or own its storage. The length counted bytes, so it could be larger than the number of visible characters. This compiler was removed before v0.1.5.
 
 This verified host-compiler example uses the string `Grüße 42`. The `ü` character uses two bytes in UTF-8, so the complete byte view has length ten. Indexing positions two and three reads those two bytes.
 
@@ -27,7 +27,7 @@ class Main (
 )
 ```
 
-This is a **host compiler example**. The native compiler still does not support the complete string and string-view feature set. Do not copy this example into a native NSDK project until the installed NSC help and capability report say the required operations are supported.
+This is a **historical example** from the former Python compiler. Native NSC does not support the complete string and string-view feature set. Do not copy this example into a native NSDK project unless the installed NSC help and capability report say the required operations are supported.
 
 ## Bytes are not characters
 
@@ -58,7 +58,7 @@ Try to answer from memory before opening the key.
 <details>
 <summary>Show answers</summary>
 
-1. What does `str.len` count in the host compiler? **UTF-8 bytes.**
+1. What did `str.len` count in the former compiler? **UTF-8 bytes.**
 2. Does a `str` view own its bytes? **No.**
 
 </details>

@@ -3,7 +3,7 @@ title: NSC compiler
 description: Native N# compiler commands and supported output paths.
 ---
 
-NSC checks and compiles N# source. N# Development Kit 0.1.5 ships the native self-hosted Windows compiler. The former Python compiler and its host-only test suite have been removed from the source repository. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
+NSC checks and compiles N# source. N# Development Kit 0.1.6 ships the native self-hosted Windows compiler. The former Python compiler and its host-only test suite have been removed from the source repository. Use `nsc help` and `nsc capabilities --json` from the installed build as that build's command contract.
 
 ## Native compiler commands
 

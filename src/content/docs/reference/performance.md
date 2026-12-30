@@ -5,7 +5,7 @@ description: Reproducible CPU benchmark workloads, current N# results, source co
 
 # N# performance benchmarks
 
-The published [NSDK 0.1.5 release](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.5) uses the native self-hosted compiler. The xorshift measurements below are from an earlier fresh Stage 1–4 build of the same native compiler implementation; they are not timings measured from the published v0.1.5 ZIP.
+The published [NSDK 0.1.9 release](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.9) uses the native self-hosted compiler. The current-source measurements below use a fresh Stage 1–4 SDK built from N# source commit `bb7144e`; they are not timings measured from the published v0.1.9 ZIP.
 
 ## Xorshift32 integer loop
 
@@ -40,6 +40,17 @@ The older seven-run, 10 million iteration table used N# SDK 0.1.1 and returned c
 | Python | CPython | 1,372.47 ms |
 
 This is **not a valid loop-throughput comparison**. Inspection of Clang's optimized assembly showed that it replaced the C sum-of-squares loop with a closed-form calculation, while N# executed the loop. The numbers remain as historical run data only; their speed ratios should not be used to compare loop performance.
+
+## Current native source measurements (0.1.9 source)
+
+The following paired native-only runs were made after building a fresh Stage 1–4 SDK from source commit `bb7144e`, using 11 interleaved process launches after one warm-up on Windows x64. Both programs returned matching exit-code checksums. Timings include process startup. The SDK archive SHA-256 was `66af2c865d4c49a87de649df0725374bd9f91075b2efd516e5ba425b19e86537`; the machine reported an Intel x64 processor, and the tools were N# 0.1.9 and Clang 23.1.7 `-O2`.
+
+| Workload (100 million steps) | N# native median | C `-O2` median | Result |
+| --- | ---: | ---: | --- |
+| xorshift32 | 175.30 ms | 173.07 ms | N# 1.3% slower |
+| LCG with state-dependent branch | 419.36 ms | 179.98 ms | N# 2.33× slower |
+
+The xorshift result is parity within ordinary run-to-run noise, not evidence that N# is faster than C. The LCG workload exercises general native arithmetic, a constant shift, comparison, and branching without the xorshift-specific loop matcher. It shows that the constant-shift codegen improvement does not make general loops C-fast yet. Earlier measurements of this workload varied (N# 407.92 ms and C 178.21 ms in a prior paired run), so the table above is the latest run rather than a universal performance claim. The runner and source are in the [speed benchmark directory](https://github.com/Tobias30yt/nsharp/tree/main/benchmarks/speed).
 
 ## Fixed-point cube transform
 
@@ -76,6 +87,6 @@ Use `-Steps 100000000` for a longer run. For example, `.\benchmarks\speed\run.ps
 
 ## Release status and limits
 
-The xorshift result is from a **fresh local source build**, not the published v0.1.5 ZIP. Its native compiler source is unchanged in the v0.1.5 cleanup; still, no v0.1.5 release-asset timing is claimed here. The historical cube result used the former Python compiler and cannot be reproduced from the current source checkout.
+The current native results are from a **fresh local source build**, not the published v0.1.9 ZIP. No release-asset timing is claimed here. The historical cube result used the former Python compiler and cannot be reproduced from the current source checkout.
 
 CPU, operating system, compiler/runtime versions, power settings, and background load can change results. None of these CPU workloads predicts I/O, allocation, graphics, or performance across other algorithms.

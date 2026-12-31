@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "node scripts/fetch-release.mjs && astro build",
     "preview": "astro preview",
-    "check": "astro check && node scripts/check-docs.mjs",
+    "check": "astro check && node scripts/check-docs.mjs && npm run test:release",
+    "test:release": "node --test tests/release-snapshot.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

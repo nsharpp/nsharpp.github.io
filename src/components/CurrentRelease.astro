@@ -1,0 +1,10 @@
+---
+import release from '../../public/releases.json';
+---
+
+<p data-current-release data-release-tag={release.tag}>
+  The current public Windows x86-64 release is <strong>{release.name}</strong>.
+  <a href={release.url}>View its release notes and assets</a> or use the
+  <a href="/downloads/">download and installation guide</a>.
+  {release.source === 'cached' && <span> Release details are from the last verified snapshot (cached).</span>}
+</p>

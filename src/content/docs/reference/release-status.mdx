@@ -3,16 +3,19 @@ title: Release and capability status
 description: Current public release, verified toolchain capabilities, and known limits.
 ---
 
+import CurrentRelease from '../../../components/CurrentRelease.astro';
+
 # Release and capability status
 
 ## Current release
 
-**N# Development Kit 0.1.6** is the latest published SDK for Windows x86-64. Download the [portable ZIP or MSI from GitHub Releases](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.6).
+<CurrentRelease />
 
 - [Download the SDK and verify its hashes](/downloads/)
-- [Release assets and notes](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.6)
 - [N# compiler and SDK source](https://github.com/Tobias30yt/nsharp)
 - [Public benchmark results and reproducible benchmark sources](/reference/performance/)
+
+## Historical v0.1.6 verification
 
 The v0.1.6 release passed 44 regression tests. It rebuilt NSC through native Stages 1–4 from the pinned native Stage 0 compiler; Stages 2–4 were byte-identical. All 16 bundled `.ill` packages and the OpenGL 4.6 example built with the fresh Stage 4 SDK. The ZIP build was reproducible. The existing WiX MSI passed database identity and action checks, and its published checksum matched. The release adds register-counted xorshift32 loop lowering and a focused N# versus C benchmark mode.
 

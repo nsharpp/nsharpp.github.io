@@ -1,22 +1,15 @@
 ---
 title: Downloads and release status
-description: Verified N# SDK 0.1.6 artifacts and installation guidance.
+description: Verified N# SDK artifacts and installation guidance.
 ---
+
+import ReleaseAssets from '../../components/ReleaseAssets.astro';
 
 ## Current public release
 
-The latest published release is **N# Development Kit 0.1.6** for Windows x86-64. The portable ZIP and MSI are available with SHA-256 files. The SDK ships native NSDK, NSC, NSASM, NSLINK, and NSRUN executables; installed commands do not start Python.
+<ReleaseAssets />
 
-- [Download the portable SDK archive](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.6/NSDK-0.1.6-windows-x86_64.zip)
-- [Download the archive SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.6/NSDK-0.1.6-windows-x86_64.zip.sha256)
-- [Download the Windows installer](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.6/NSharp-Setup-v0.1.6.msi)
-- [Download the installer SHA-256 file](https://github.com/Tobias30yt/nsharp-releases/releases/download/v0.1.6/NSharp-Setup-v0.1.6.msi.sha256)
-- [View the v0.1.6 release notes and assets](https://github.com/Tobias30yt/nsharp-releases/releases/tag/v0.1.6)
-
-Archive: 637,840 bytes; SHA-256: `200c750fb6ca963143f80f0da2cccc008579c92d83ab2c43e79b9bae4fd5f3aa`.
-Installer: 335,872 bytes; SHA-256: `11b1740b0c852b388da4102bcc3fffbdbf03ea35acfd04964560cfd16bd498e3`.
-
-Verify a downloaded file in PowerShell with `Get-FileHash .\NSDK-0.1.6-windows-x86_64.zip -Algorithm SHA256` (use the MSI filename to verify the installer). Compare the reported hash with the value above before installing.
+The Windows SDK ships native NSDK, NSC, NSASM, NSLINK, and NSRUN executables; installed commands do not start Python.
 
 ## Installation
 
@@ -30,12 +23,8 @@ nsdk build
 nsdk run
 ```
 
-The v0.1.6 native NSDK also supports freestanding, Windows GUI, Linux ELF64, and native-library projects. Linux ELF64 output is supported, but Linux execution was not verified in the v0.1.6 release environment because WSL access was denied. A separate Linux SDK archive is not published. See [release and capability status](/reference/release-status/) for verified features and current boundaries.
+The v0.1.6 native NSDK also supported freestanding, Windows GUI, Linux ELF64, and native-library projects. Linux ELF64 output was supported, but Linux execution was not verified in the v0.1.6 release environment because WSL access was denied. A separate Linux SDK archive was not published for that release. See [release and capability status](/reference/release-status/) for verified features and current boundaries.
 
 The native `nsdk publish OWNER/REPO TAG ASSET` command registers a `.ill` file already attached to a public GitHub Release; it does not upload package binaries. See the [package submission guide](/packages/submit/) and [NSDK reference](/tools/nsdk/).
 
-The release metadata is available at [`releases.json`](/releases.json). The direct links above point to v0.1.6.
-
-<section aria-live="polite" data-release-feed>
-  <p>Checking the latest release metadata…</p>
-</section>
+The same validated build snapshot is available as [`releases.json`](/releases.json).

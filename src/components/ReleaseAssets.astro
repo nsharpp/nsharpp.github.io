@@ -1,0 +1,24 @@
+---
+import release from '../../public/releases.json';
+
+const zip = release.assets.find(asset => asset.name.endsWith('.zip'))!;
+const msi = release.assets.find(asset => asset.name.endsWith('.msi'))!;
+const zipChecksum = release.assets.find(asset => asset.name === `${zip.name}.sha256`)!;
+const msiChecksum = release.assets.find(asset => asset.name === `${msi.name}.sha256`)!;
+const formatSize = (size: number) => size.toLocaleString('en-US');
+---
+
+<section data-release-snapshot data-release-tag={release.tag} data-release-source={release.source}>
+  <p>The latest verified public release is <strong>{release.name}</strong> for Windows x86-64. The portable ZIP and MSI are available with SHA-256 files.</p>
+  {release.source === 'cached' && <p role="status">GitHub could not be verified during this build. These links and hashes come from the last verified complete snapshot (cached).</p>}
+  <ul>
+    <li><a data-release-asset={zip.name} href={zip.url}>Download the portable SDK archive</a></li>
+    <li><a data-release-asset={zipChecksum.name} href={zipChecksum.url}>Download the archive SHA-256 file</a></li>
+    <li><a data-release-asset={msi.name} href={msi.url}>Download the Windows installer</a></li>
+    <li><a data-release-asset={msiChecksum.name} href={msiChecksum.url}>Download the installer SHA-256 file</a></li>
+    <li><a href={release.url}>View the release notes and assets</a></li>
+  </ul>
+  <p>Archive: {formatSize(zip.size)} bytes; SHA-256: <code data-release-digest={zip.name}>{zip.digest.slice(7)}</code>.</p>
+  <p>Installer: {formatSize(msi.size)} bytes; SHA-256: <code data-release-digest={msi.name}>{msi.digest.slice(7)}</code>.</p>
+  <p>Verify a downloaded file in PowerShell with <code>Get-FileHash .\{zip.name} -Algorithm SHA256</code> (use the MSI filename for the installer). Compare the reported hash with the value above before installing.</p>
+</section>

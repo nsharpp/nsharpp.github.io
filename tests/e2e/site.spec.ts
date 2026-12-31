@@ -8,6 +8,31 @@ test('homepage renders the learning and documentation paths', async ({ page }) =
   await expect(page.getByRole('link', { name: 'Language reference', exact: true })).toHaveAttribute('href', '/reference/language/');
 });
 
+test('download links and binary digests match the published release snapshot', async ({ page, request }) => {
+  const response = await request.get('/releases.json');
+  expect(response.ok()).toBe(true);
+  const snapshot = await response.json();
+  expect(snapshot.assets).toHaveLength(4);
+  await page.goto('/downloads/');
+  const section = page.locator('[data-release-snapshot]');
+  await expect(section).toHaveAttribute('data-release-tag', snapshot.tag);
+  await expect(section).toHaveAttribute('data-release-source', snapshot.source);
+  await expect(section.getByRole('link', { name: 'View the release notes and assets' })).toHaveAttribute('href', snapshot.url);
+  for (const asset of snapshot.assets) {
+    const link = section.locator(`[data-release-asset="${asset.name}"]`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', asset.url);
+    if (!asset.name.endsWith('.sha256')) {
+      await expect(section.locator(`[data-release-digest="${asset.name}"]`)).toHaveText(asset.digest.slice(7));
+    }
+  }
+  if (snapshot.source === 'cached') await expect(section.getByRole('status')).toContainText('cached');
+  await page.goto('/');
+  await expect(page.locator('[data-current-release]')).toHaveAttribute('data-release-tag', snapshot.tag);
+  await page.goto('/reference/release-status/');
+  await expect(page.locator('[data-current-release]')).toHaveAttribute('data-release-tag', snapshot.tag);
+});
+
 test('desktop page has no detectable accessibility violations', async ({ page }) => {
   await page.goto('/learn/01-first-program/');
   const results = await new AxeBuilder({ page }).analyze();
